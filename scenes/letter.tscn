@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgivpljv58etl"]
 
 [ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="1_kg060"]
+[ext_resource type="Script" uid="uid://lw1w3kuc7hlu" path="res://scenes/UpdatePosition.gd" id="2_s3w0n"]
 
 [node name="Letter" type="Label" unique_id=728543214]
 offset_right = 11.0
@@ -10,9 +11,12 @@ theme_override_font_sizes/font_size = 30
 text = "9"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("2_s3w0n")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1536141064]
 visible = false
 layout_mode = 0
 offset_right = 11.0
 offset_bottom = 27.0
+
+[connection signal="resized" from="." to="." method="_on_resized"]

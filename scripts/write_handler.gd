@@ -30,10 +30,10 @@ func add_letter(representation) -> void:
 
 	var new_letter = letter.instantiate()
 	file.get_current_line_container().add_child(new_letter)
-	new_letter.position.x = (file.get_current_line_container().get_child_count() - 1) * new_letter.size.x
+	new_letter.position.x = file.current_line.line.width()
 	new_letter.text = representation
 	
-	file.current_line.line.add_letter(representation, file.current_line.line.count())
+	file.current_line.line.add_letter(new_letter, representation, file.current_line.line.count())
 	
 func _process(delta: float) -> void:
 	pass
