@@ -5,7 +5,7 @@ var max_char_width = 40
 
 var text = ""
 var letters = []
-
+	
 func width() -> float:
 	var total = 0.0
 	

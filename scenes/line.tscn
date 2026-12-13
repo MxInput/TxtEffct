@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://iqmfuwms283h" path="res://scripts/lineObject.gd" id="1_ce3t5"]
 [ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="1_pdjlr"]
+[ext_resource type="Script" uid="uid://wslehli86fni" path="res://scenes/flash_count.gd" id="3_2d70g"]
 
 [node name="Line" type="Control" unique_id=259414108]
 custom_minimum_size = Vector2(914, 40)
@@ -11,7 +12,7 @@ offset_right = 914.0
 offset_bottom = 40.0
 script = ExtResource("1_ce3t5")
 
-[node name="Count" type="Label" parent="." unique_id=1327631865]
+[node name="Count" type="Label" parent="." unique_id=1327631865 node_paths=PackedStringArray("bg")]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -20,9 +21,18 @@ theme_override_font_sizes/font_size = 30
 text = "1"
 horizontal_alignment = 1
 vertical_alignment = 1
+script = ExtResource("3_2d70g")
+bg = NodePath("Flash")
+
+[node name="Flash" type="ColorRect" parent="Count" unique_id=677015059]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 1, 1, 0.5019608)
 
 [node name="Container" type="Control" parent="." unique_id=1345783852]
 anchors_preset = 0
-offset_left = 40.0
+offset_left = 58.0
 offset_right = 914.0
 offset_bottom = 40.0

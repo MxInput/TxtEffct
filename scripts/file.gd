@@ -5,10 +5,15 @@ var name
 var lines = []
 var text
 var current_line
+var current_index
 
 func add_line(line, index) -> void:
 	lines.insert(line, index)
 
+func get_current_count_obj():
+	print("h")
+	return current_line.find_child("Count")
+	
 func get_line(index):
 	return lines[index]
 	

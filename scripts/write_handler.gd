@@ -22,28 +22,51 @@ func add_letter(representation) -> void:
 	if (file.empty()):
 		create_line(0)
 		set_current_line(0)
+		file.get_current_count_obj().start_flashing()
+		
+		file.current_index = 0
 	elif (file.current_line.line.is_full()):
 		var line_count = file.line_count()
 		
-		create_line(line_count)
+		if (file.current_line != null):
+			file.get_current_count_obj().end_flashing()	
+		create_line(line_count)				
+		
 		set_current_line(line_count)
+		
+		file.get_current_count_obj().start_flashing()
+		
+		file.current_index = 0
 
 	var new_letter = letter.instantiate()
 	file.get_current_line_container().add_child(new_letter)
 	new_letter.position.x = file.current_line.line.width()
 	new_letter.text = representation
 	
+	file.current_index += 1
+	
 	file.current_line.line.add_letter(new_letter, representation, file.current_line.line.count())
 	
 func _process(delta: float) -> void:
-	pass
+	print(file.current_index)
 		
 func _input(event: InputEvent) -> void:
 	if (event is InputEventKey && event.is_pressed()):
 		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
 		
-		var typed_event = event as InputEventKey
-		var representation : String = PackedByteArray([typed_event.unicode]).get_string_from_utf8()
-		
-		if (representation.length() >= 1):
-			add_letter(representation)
+		match (keycode):
+			Key.KEY_ENTER:
+				if (file.current_line != null):
+					file.get_current_count_obj().end_flashing()	
+					
+				create_line(file.line_count())
+				set_current_line(file.line_count() - 1)
+				
+				file.get_current_count_obj().start_flashing()
+				file.current_index = 0
+			_:
+				var typed_event = event as InputEventKey
+				var representation : String = PackedByteArray([typed_event.unicode]).get_string_from_utf8()
+				
+				if (representation.length() >= 1):
+					add_letter(representation)
