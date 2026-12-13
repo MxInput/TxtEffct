@@ -1,7 +1,7 @@
 class_name Line
 extends Resource
 
-var max_char_width = 40
+var max_char_width = 45
 
 var text = ""
 var letters = []

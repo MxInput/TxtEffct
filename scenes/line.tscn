@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://iqmfuwms283h" path="res://scripts/lineObject.gd" id="1_ce3t5"]
 [ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="1_pdjlr"]
-[ext_resource type="Script" uid="uid://wslehli86fni" path="res://scenes/flash_count.gd" id="3_2d70g"]
+[ext_resource type="Script" uid="uid://wslehli86fni" path="res://scripts/flash_count.gd" id="3_2d70g"]
+[ext_resource type="Script" uid="uid://15udauwxw33c" path="res://scenes/flash_background.gd" id="4_susjc"]
 
 [node name="Line" type="Control" unique_id=259414108]
 custom_minimum_size = Vector2(914, 40)
@@ -31,8 +32,16 @@ offset_right = 40.0
 offset_bottom = 40.0
 color = Color(1, 1, 1, 0.5019608)
 
-[node name="Container" type="Control" parent="." unique_id=1345783852]
+[node name="Container" type="Control" parent="." unique_id=1345783852 node_paths=PackedStringArray("bg")]
 anchors_preset = 0
 offset_left = 58.0
 offset_right = 914.0
+offset_bottom = 40.0
+script = ExtResource("4_susjc")
+bg = NodePath("Background")
+
+[node name="Background" type="ColorRect" parent="Container" unique_id=2087055393]
+visible = false
+layout_mode = 0
+offset_right = 856.0
 offset_bottom = 40.0

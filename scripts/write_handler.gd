@@ -23,6 +23,7 @@ func add_letter(representation) -> void:
 		create_line(0)
 		set_current_line(0)
 		file.get_current_count_obj().start_flashing()
+		file.get_current_line_container().start_flashing()
 		
 		file.current_index = 0
 	elif (file.current_line.line.is_full()):
@@ -35,6 +36,7 @@ func add_letter(representation) -> void:
 		set_current_line(line_count)
 		
 		file.get_current_count_obj().start_flashing()
+		file.get_current_line_container().start_flashing()
 		
 		file.current_index = 0
 
@@ -48,7 +50,7 @@ func add_letter(representation) -> void:
 	file.current_line.line.add_letter(new_letter, representation, file.current_line.line.count())
 	
 func _process(delta: float) -> void:
-	print(file.current_index)
+	pass
 		
 func _input(event: InputEvent) -> void:
 	if (event is InputEventKey && event.is_pressed()):
@@ -63,6 +65,8 @@ func _input(event: InputEvent) -> void:
 				set_current_line(file.line_count() - 1)
 				
 				file.get_current_count_obj().start_flashing()
+				file.get_current_line_container().start_flashing()
+				
 				file.current_index = 0
 			_:
 				var typed_event = event as InputEventKey
