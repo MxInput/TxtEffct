@@ -1,7 +1,25 @@
 [gd_scene format=3 uid="uid://cufcnwmfpryi1"]
 
+[ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="1_pdjlr"]
+
 [node name="Line" type="Control" unique_id=259414108]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 913.0
+offset_right = 914.0
+offset_bottom = 40.0
+
+[node name="Count" type="Label" parent="." unique_id=1327631865]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_fonts/font = ExtResource("1_pdjlr")
+theme_override_font_sizes/font_size = 30
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Container" type="Control" parent="." unique_id=1345783852]
+anchors_preset = 0
+offset_left = 40.0
+offset_right = 914.0
 offset_bottom = 40.0

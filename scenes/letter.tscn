@@ -4,7 +4,7 @@
 
 [node name="Letter" type="Label" unique_id=728543214]
 offset_right = 11.0
-offset_bottom = 27.0
+offset_bottom = 40.0
 theme_override_fonts/font = ExtResource("1_kg060")
 theme_override_font_sizes/font_size = 30
 text = "9"

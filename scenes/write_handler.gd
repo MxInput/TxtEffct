@@ -6,17 +6,38 @@ extends Node
 
 var test_line : Control
 
-var max_char_width = 40
+var file = File.new()
 
-func create_line() -> void:
+func set_current_line(index) -> void:
+	file.current_line = file.get_line(index)
+	
+func create_line(index) -> void:
 	var new_line := line.instantiate()
+	new_line.find_child("Count").text = str(index + 1)
 	container.add_child(new_line)
 	
-func add_letter() -> void:
+	file.add_line(index, new_line)
+	
+func add_letter(representation) -> void:
+	if (file.empty()):
+		create_line(0)
+		set_current_line(0)
+	#elif (file.current_line.is_full()):
+
 	var new_letter = letter.instantiate()
-	line.add_child(new_letter)
-	new_letter.position.x = (line.get_child_count() - 1) * new_letter.size.x
+	file.get_current_line_container().add_child(new_letter)
+	new_letter.position.x = (file.get_current_line_container().get_child_count() - 1) * new_letter.size.x
+	new_letter.text = representation
 	
 func _process(delta: float) -> void:
-	for i in 40: 
-		add_letter()
+	pass
+		
+func _input(event: InputEvent) -> void:
+	if (event is InputEventKey && event.is_pressed()):
+		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
+		
+		var typed_event = event as InputEventKey
+		var representation : String = PackedByteArray([typed_event.unicode]).get_string_from_utf8()
+		
+		if (representation.length() >= 1):
+			add_letter(representation)
