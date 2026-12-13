@@ -18,5 +18,8 @@ func get_line_container(index):
 func get_current_line_container():
 	return current_line.find_child("Container")
 	
+func line_count():
+	return lines.size()
+	
 func empty() -> bool:
 	return lines.is_empty()

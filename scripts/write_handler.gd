@@ -22,12 +22,18 @@ func add_letter(representation) -> void:
 	if (file.empty()):
 		create_line(0)
 		set_current_line(0)
-	#elif (file.current_line.is_full()):
+	elif (file.current_line.line.is_full()):
+		var line_count = file.line_count()
+		
+		create_line(line_count)
+		set_current_line(line_count)
 
 	var new_letter = letter.instantiate()
 	file.get_current_line_container().add_child(new_letter)
 	new_letter.position.x = (file.get_current_line_container().get_child_count() - 1) * new_letter.size.x
 	new_letter.text = representation
+	
+	file.current_line.line.add_letter(representation, file.current_line.line.count())
 	
 func _process(delta: float) -> void:
 	pass

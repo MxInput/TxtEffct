@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d2b1s4i4y0u3j"]
 
-[ext_resource type="Script" uid="uid://c2lmvdob2rsfg" path="res://scenes/write_handler.gd" id="1_krot7"]
+[ext_resource type="Script" uid="uid://c2lmvdob2rsfg" path="res://scripts/write_handler.gd" id="1_krot7"]
 [ext_resource type="PackedScene" uid="uid://cufcnwmfpryi1" path="res://scenes/line.tscn" id="2_u4wd2"]
 [ext_resource type="PackedScene" uid="uid://dgivpljv58etl" path="res://scenes/letter.tscn" id="3_w18ys"]
 
