@@ -78,7 +78,7 @@ func change_letter(representation) -> void:
 			file.get_current_line_container().start_flashing()
 			
 			file.current_index = -1
-	
+
 func _input(event: InputEvent) -> void:
 	if ((event.is_action("ui_up") || event.is_action("ui_page_up")) && event.is_pressed()):
 		if (file.current_line != null):

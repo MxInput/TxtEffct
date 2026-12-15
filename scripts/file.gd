@@ -34,9 +34,23 @@ func delete_current_line():
 		var index = lines.find(current_line)
 		lines.erase(current_line)
 		current_line.queue_free()
-		current_line = lines[index - 1]
-		current_index = current_line.line.count() - 1
+		if (index == 0):
+			current_line = lines[index]
+			current_index = current_line.line.count() - 1
+		elif (index > 0):
+			current_line = lines[index - 1]
+			current_index = current_line.line.count() - 1
 		
+		var found_letter = current_line.line.get_letter(index)
+		
+		if (current_index == -1):
+			if (found_letter == null):
+				position_selector()
+				start_selector_flash()	
+		else:
+			if (found_letter != null):
+				found_letter.start_flashing()
+			
 		relabel()
 
 func relabel():
@@ -62,7 +76,10 @@ func move_up():
 		
 		if (current_line.line.count() < last_line.line.count()):
 			current_index = last_line.line.count() - 1
-
+		
+		if (current_index == -1 && !current_line.line.empty()):
+			current_index = 0
+		
 func move_down():
 	var index = lines.find(current_line)
 	var last_line = current_line
@@ -76,7 +93,10 @@ func move_down():
 		
 		if (current_line.line.count() < last_line.line.count()):
 			current_index = last_line.line.count() - 1
-
+			
+		if (current_index == -1 && !current_line.line.empty()):
+			current_index = 0
+			
 func move_left():
 	if (current_line != null && current_index > 0):
 		current_index -= 1
