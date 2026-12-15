@@ -1,6 +1,34 @@
 extends Label
 
+@export var bg : ColorRect
+
+var is_flashing := false
+var turning_white := false
+
+func _process(delta: float) -> void:
+	if (is_flashing):
+		if (bg.color.a >= 0.2):
+			turning_white = false;
+		elif (bg.color.a <= 0.0):
+			turning_white = true;
+
+		if (turning_white):
+			bg.color.a += 0.005;
+		else:
+			bg.color.a -= 0.005;
+			
 func _on_resized() -> void:
 	var line = get_parent().get_parent()
 	
 	position.x = line.line.width() - size.x
+	bg.size.x = size.x
+
+func start_flashing() -> void:
+	turning_white = false
+	bg.color.a = 0.2;
+	is_flashing = true
+	bg.visible = true
+	
+func end_flashing() -> void:
+	is_flashing = false
+	bg.visible = false

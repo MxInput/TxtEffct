@@ -78,11 +78,37 @@ func _input(event: InputEvent) -> void:
 		file.move_down();
 		
 	if (event.is_action("ui_right") && event.is_pressed()):
+		if (file.current_line != null):
+			var current_letter = file.current_line.line.get_letter(file.current_index)
+			
+			if (current_letter != null && current_letter.is_flashing):
+				print("do")
+				current_letter.end_flashing()
+				
 		file.move_right();
 		
+		if (file.current_line != null):
+			var new_letter = file.current_line.line.get_letter(file.current_index)
+		
+			if (new_letter != null):
+				print("this")
+				new_letter.start_flashing()
+				
 	if (event.is_action("ui_left") && event.is_pressed()):
+		if (file.current_line != null):
+			var current_letter = file.current_line.line.get_letter(file.current_index)
+			
+			if (current_letter != null && current_letter.is_flashing):
+				current_letter.end_flashing()
+				
 		file.move_left();
 		
+		if (file.current_line != null):
+			var new_letter = file.current_line.line.get_letter(file.current_index)
+		
+			if (new_letter != null):
+				new_letter.start_flashing()
+				
 	if (event is InputEventKey && event.is_pressed()):
 		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
 		
