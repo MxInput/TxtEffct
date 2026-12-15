@@ -34,11 +34,19 @@ func delete_current_line():
 		var index = lines.find(current_line)
 		lines.erase(current_line)
 		current_line.queue_free()
-		if (index == 0):
-			current_line = lines.back()
-		elif (index > 0):
-			current_line = lines[index - 1]
-			current_index = current_line.line.count() - 1
+		current_line = lines[index - 1]
+		current_index = current_line.line.count() - 1
+		
+		relabel()
+
+func relabel():
+	var count = 1
+	
+	for line in lines:
+		var counter = line.find_child("Count")
+		counter.text = str(count)
+		
+		count += 1
 		
 func move_up():
 	var index = lines.find(current_line)

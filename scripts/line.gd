@@ -45,6 +45,7 @@ func resize_after(i):
 	var count = 0
 	for letter in letters:
 		if (count < i):
+			count += 1	
 			continue
 			
 		letter.position.x = width_at(count)
@@ -70,7 +71,7 @@ func remove_at(str, i) -> String:
 	return (str.left(i - 1) + str.right(-(i)))
 	
 func delete_letter(i):
-	if (i < letters.size()):
+	if (i >= 0 && i < letters.size()):
 		var letter_obj = letters[i]
 		
 		letters.remove_at(i)

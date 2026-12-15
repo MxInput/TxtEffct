@@ -187,7 +187,12 @@ func _input(event: InputEvent) -> void:
 							current_letter.end_flashing()
 				
 						file.current_line.line.delete_letter(file.current_index)
-						file.current_index -= 1
+						if (file.current_index >= 1):
+							file.current_index -= 1
+							file.current_line.line.resize_after(file.current_index)
+						
+						if (file.current_index == 0 && file.current_line.line.count() > 1):
+							file.current_index = file.current_line.line.count() - 1
 				
 						var new_letter = file.current_line.line.get_letter(file.current_index)
 						
