@@ -22,6 +22,21 @@ func get_line_container(index):
 func get_current_line_container():
 	return current_line.find_child("Container")
 	
+func delete_current_line():
+	if (lines.size() == 1):
+		lines.clear()
+		current_line.queue_free()
+		current_line = null
+	elif (lines.size() > 1):
+		var index = lines.find(current_line)
+		lines.erase(current_line)
+		current_line.queue_free()
+		if (index == 0):
+			current_line = lines.back()
+		elif (index > 0):
+			current_line = lines[index - 1]
+			current_index = current_line.line.count() - 1
+		
 func line_count():
 	return lines.size()
 	

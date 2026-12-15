@@ -70,6 +70,8 @@ func _input(event: InputEvent) -> void:
 					if (!file.current_line.line.empty()):
 						file.current_line.line.delete_letter(file.current_index)
 						file.current_index -= 1
+					else:
+						file.delete_current_line()
 			_:
 				var typed_event = event as InputEventKey
 				var representation : String = PackedByteArray([typed_event.unicode]).get_string_from_utf8()
