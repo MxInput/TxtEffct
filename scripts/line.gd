@@ -14,6 +14,9 @@ func width() -> float:
 		
 	return total
 	
+func empty() -> bool:
+	return (letters.is_empty())
+	
 func is_full() -> bool:
 	return (letters.size() == max_char_width)
 	
@@ -23,4 +26,19 @@ func count() -> int:
 func add_letter(letter_obj, letter_txt, i):
 	letters.insert(i, letter_obj)
 	text = text.insert(i, letter_txt)
+	
+func remove_at(str, i) -> String:
+	if (i == 0):
+		return str.right(-1)
+	elif (i == letters.size()):
+		return str.left(-1)
+		
+	return (str.left(i - 1) + str.right(-(i)))
+	
+func delete_letter(i):
+	var letter_obj = letters[i]
+	
+	letters.remove_at(i)
+	text = remove_at(text, i)
+	letter_obj.queue_free()
 	
