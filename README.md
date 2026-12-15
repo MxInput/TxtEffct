@@ -1,0 +1,13 @@
+<img width="604" height="303" alt="txteffct2" src="https://github.com/user-attachments/assets/16381272-1e13-4a6a-a116-863e4d268a32" />
+
+## TxtEffct
+
+A simple word processor created in Godot.
+
+#### Try it out: https://mxinput.itch.io/txteffct
+
+### Installation Instructions
+
+- Download this repo
+- Install Godot from https://godotengine.org/download/windows/
+- Import the folder the repo is in into Godot to begin editing.
