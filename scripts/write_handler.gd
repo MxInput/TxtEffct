@@ -30,7 +30,9 @@ func add_letter(representation) -> void:
 		var line_count = file.line_count()
 		
 		if (file.current_line != null):
+			file.end_selector_flash()
 			file.get_current_count_obj().end_flashing()	
+			
 		create_line(line_count)				
 		
 		set_current_line(line_count)
@@ -61,10 +63,13 @@ func change_letter(representation) -> void:
 		found_letter.text = representation
 		file.current_line.line.resize_after(file.current_index)
 		
+		found_letter.end_flashing()
+		
 		if (!file.current_line.line.is_full()):
 			file.current_index += 1
 		else:
 			file.get_current_count_obj().end_flashing()	
+			file.end_selector_flash()
 			
 			create_line(0)
 			set_current_line(0)
@@ -75,11 +80,45 @@ func change_letter(representation) -> void:
 	
 func _input(event: InputEvent) -> void:
 	if ((event.is_action("ui_up") || event.is_action("ui_page_up")) && event.is_pressed()):
+		if (file.current_line != null):
+			file.end_selector_flash()
+			var current_letter = file.current_line.line.get_letter(file.current_index)
+			
+			if (current_letter != null && current_letter.is_flashing):
+				current_letter.end_flashing()
+				
 		file.move_up();
 		
+		if (file.current_line != null):
+			var new_letter = file.current_line.line.get_letter(file.current_index)
+		
+			if (new_letter != null):
+				file.end_selector_flash()
+				new_letter.start_flashing()
+			else:
+				file.position_selector()
+				file.start_selector_flash()
+		
 	if ((event.is_action("ui_down")|| event.is_action("ui_page_down")) && event.is_pressed()):
+		if (file.current_line != null):
+			file.end_selector_flash()
+			var current_letter = file.current_line.line.get_letter(file.current_index)
+			
+			if (current_letter != null && current_letter.is_flashing):
+				current_letter.end_flashing()
+				
 		file.move_down();
 		
+		if (file.current_line != null):
+			var new_letter = file.current_line.line.get_letter(file.current_index)
+		
+			if (new_letter != null):
+				file.end_selector_flash()
+				new_letter.start_flashing()
+			else:
+				file.position_selector()
+				file.start_selector_flash()
+				
 	if (event.is_action("ui_right") && event.is_pressed()):
 		if (file.current_line != null):
 			var current_letter = file.current_line.line.get_letter(file.current_index)
@@ -124,6 +163,7 @@ func _input(event: InputEvent) -> void:
 		match (keycode):
 			Key.KEY_ENTER:
 				if (file.current_line != null):
+					file.end_selector_flash()
 					file.get_current_count_obj().end_flashing()	
 					
 				create_line(file.line_count())
@@ -142,6 +182,8 @@ func _input(event: InputEvent) -> void:
 						var current_letter = file.current_line.line.get_letter(file.current_index)
 						if (current_letter == null):
 							file.end_selector_flash()
+						else:
+							current_letter.end_flashing()
 				
 						file.current_line.line.delete_letter(file.current_index)
 						file.current_index -= 1
@@ -154,6 +196,8 @@ func _input(event: InputEvent) -> void:
 						else:
 							file.position_selector()
 							file.start_selector_flash()
+					else:
+						file.delete_current_line()
 			_:
 				var typed_event = event as InputEventKey
 				var representation : String = PackedByteArray([typed_event.unicode]).get_string_from_utf8()

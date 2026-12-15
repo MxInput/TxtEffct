@@ -52,6 +52,8 @@ func resize_after(i):
 		count += 1
 		
 func is_filled_at(i) -> bool:
+	if (i == -1):
+		return false
 	return (letters.size() - 1 >= i)
 	
 func get_letter(i):
