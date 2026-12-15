@@ -37,6 +37,26 @@ func delete_current_line():
 			current_line = lines[index - 1]
 			current_index = current_line.line.count() - 1
 		
+func move_up():
+	var index = lines.find(current_line)
+	if (index > 0):
+		get_current_count_obj().end_flashing()	
+		
+		current_line = lines[index - 1]
+		
+		get_current_count_obj().start_flashing()
+		get_current_line_container().start_flashing()
+
+func move_down():
+	var index = lines.find(current_line)
+	if (index != (lines.size() - 1) && lines.size() != 1):
+		get_current_count_obj().end_flashing()	
+		
+		current_line = lines[index + 1]
+		
+		get_current_count_obj().start_flashing()
+		get_current_line_container().start_flashing()
+		
 func line_count():
 	return lines.size()
 	

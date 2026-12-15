@@ -50,6 +50,18 @@ func add_letter(representation) -> void:
 	file.current_line.line.add_letter(new_letter, representation, file.current_line.line.count())
 		
 func _input(event: InputEvent) -> void:
+	if ((event.is_action("ui_up") || event.is_action("ui_page_up")) && event.is_pressed()):
+		file.move_up();
+		
+	if ((event.is_action("ui_down")|| event.is_action("ui_page_down")) && event.is_pressed()):
+		file.move_down();
+		
+	#if (event.is_action("ui_right") && event.is_pressed()):
+	#	move_right();
+		
+	#if (event.is_action("ui_left") && event.is_pressed()):
+	#	move_left();
+		
 	if (event is InputEventKey && event.is_pressed()):
 		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
 		
