@@ -11,3 +11,9 @@ A simple word processor created in Godot.
 - Download this repo
 - Install Godot from https://godotengine.org/download/windows/
 - Import the folder the repo is in into Godot to begin editing.
+
+### Controls
+- Move between characters on the same line with the left and right arrow keys
+- Move between lines with the up and down arrow keys
+- Enter creates new lines
+- Backspace deletes characters and empty lines
