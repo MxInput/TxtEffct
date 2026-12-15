@@ -3,6 +3,8 @@ extends Control
 @export var bg : ColorRect
 var is_flashing := false
 
+@export var selector : Label
+
 func _process(delta: float) -> void:
 	if (is_flashing):
 		bg.color.a -= 0.005;

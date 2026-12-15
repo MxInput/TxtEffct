@@ -37,7 +37,7 @@ func add_letter(representation) -> void:
 		
 		file.get_current_count_obj().start_flashing()
 		file.get_current_line_container().start_flashing()
-		
+				
 		file.current_index = -1
 
 	var new_letter = letter.instantiate()
@@ -51,6 +51,9 @@ func add_letter(representation) -> void:
 		file.current_index += 1
 	
 	file.current_line.line.add_letter(new_letter, representation, file.current_line.line.count())
+	
+	file.position_selector()
+	file.start_selector_flash()
 
 func change_letter(representation) -> void:
 	var found_letter = file.current_line.line.get_letter(file.current_index)
@@ -82,7 +85,6 @@ func _input(event: InputEvent) -> void:
 			var current_letter = file.current_line.line.get_letter(file.current_index)
 			
 			if (current_letter != null && current_letter.is_flashing):
-				print("do")
 				current_letter.end_flashing()
 				
 		file.move_right();
@@ -91,8 +93,11 @@ func _input(event: InputEvent) -> void:
 			var new_letter = file.current_line.line.get_letter(file.current_index)
 		
 			if (new_letter != null):
-				print("this")
+				file.end_selector_flash()
 				new_letter.start_flashing()
+			else:
+				file.position_selector()
+				file.start_selector_flash()
 				
 	if (event.is_action("ui_left") && event.is_pressed()):
 		if (file.current_line != null):
@@ -107,7 +112,11 @@ func _input(event: InputEvent) -> void:
 			var new_letter = file.current_line.line.get_letter(file.current_index)
 		
 			if (new_letter != null):
+				file.end_selector_flash()
 				new_letter.start_flashing()
+			else:
+				file.position_selector()
+				file.start_selector_flash()
 				
 	if (event is InputEventKey && event.is_pressed()):
 		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
@@ -122,15 +131,29 @@ func _input(event: InputEvent) -> void:
 				
 				file.get_current_count_obj().start_flashing()
 				file.get_current_line_container().start_flashing()
+			
+				file.position_selector()
+				file.start_selector_flash()
 				
 				file.current_index = -1
 			Key.KEY_BACKSPACE:
 				if (file.current_line != null):
 					if (!file.current_line.line.empty()):
+						var current_letter = file.current_line.line.get_letter(file.current_index)
+						if (current_letter == null):
+							file.end_selector_flash()
+				
 						file.current_line.line.delete_letter(file.current_index)
 						file.current_index -= 1
-					else:
-						file.delete_current_line()
+				
+						var new_letter = file.current_line.line.get_letter(file.current_index)
+						
+						if (new_letter != null):
+							file.end_selector_flash()
+							new_letter.start_flashing()
+						else:
+							file.position_selector()
+							file.start_selector_flash()
 			_:
 				var typed_event = event as InputEventKey
 				var representation : String = PackedByteArray([typed_event.unicode]).get_string_from_utf8()

@@ -68,9 +68,9 @@ func remove_at(str, i) -> String:
 	return (str.left(i - 1) + str.right(-(i)))
 	
 func delete_letter(i):
-	var letter_obj = letters[i]
-	
-	letters.remove_at(i)
-	text = remove_at(text, i)
-	letter_obj.queue_free()
-	
+	if (i < letters.size()):
+		var letter_obj = letters[i]
+		
+		letters.remove_at(i)
+		text = remove_at(text, i)
+		letter_obj.queue_free()

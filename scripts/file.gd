@@ -22,6 +22,9 @@ func get_line_container(index):
 func get_current_line_container():
 	return current_line.find_child("Container")
 	
+func get_selector():
+	return get_current_line_container().find_child("Selector")
+	
 func delete_current_line():
 	if (lines.size() == 1):
 		lines.clear()
@@ -71,8 +74,26 @@ func move_left():
 		current_index -= 1
 	
 func move_right():
-	if (current_line != null && current_index < (current_line.line.max_char_width + 1)):
+	if (current_line != null && current_index < (current_line.line.max_char_width + 1) && current_index < current_line.line.count()):
 		current_index += 1
+
+func position_selector():	
+	var selector = get_selector()
+	
+	if (selector != null):
+		selector.position.x = current_line.line.width()
+		
+func start_selector_flash():	
+	var selector = get_selector()
+	
+	if (selector != null):
+		selector.start_flashing()
+	
+func end_selector_flash():	
+	var selector = get_selector()
+	
+	if (selector != null):
+		selector.end_flashing()
 			
 func line_count():
 	return lines.size()

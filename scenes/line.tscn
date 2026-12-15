@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="1_pdjlr"]
 [ext_resource type="Script" uid="uid://wslehli86fni" path="res://scripts/flash_count.gd" id="3_2d70g"]
 [ext_resource type="Script" uid="uid://15udauwxw33c" path="res://scenes/flash_background.gd" id="4_susjc"]
+[ext_resource type="PackedScene" uid="uid://dgivpljv58etl" path="res://scenes/letter.tscn" id="5_0s41e"]
 
 [node name="Line" type="Control" unique_id=259414108]
 custom_minimum_size = Vector2(914, 40)
@@ -45,3 +46,7 @@ visible = false
 layout_mode = 0
 offset_right = 856.0
 offset_bottom = 40.0
+
+[node name="Selector" parent="Container" unique_id=728543214 instance=ExtResource("5_0s41e")]
+layout_mode = 0
+text = " "
