@@ -21,4 +21,5 @@ layout_mode = 0
 offset_right = 11.0
 offset_bottom = 40.0
 
+[connection signal="ready" from="." to="." method="_on_ready"]
 [connection signal="resized" from="." to="." method="_on_resized"]

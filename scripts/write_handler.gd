@@ -43,6 +43,7 @@ func add_letter(representation) -> void:
 		file.current_index = -1
 
 	var new_letter = letter.instantiate()
+	new_letter.creation = true
 	file.get_current_line_container().add_child(new_letter)
 	new_letter.position.x = file.current_line.line.width()
 	new_letter.text = representation

@@ -5,6 +5,10 @@ extends Label
 var is_flashing := false
 var turning_white := false
 
+@export var origin_y := 0.0
+
+var creation := false
+
 func _process(delta: float) -> void:
 	if (is_flashing):
 		if (bg.color.a >= 0.2):
@@ -17,6 +21,9 @@ func _process(delta: float) -> void:
 		else:
 			bg.color.a -= 0.005;
 			
+	if (position.y < origin_y && creation):
+		position.y += 0.5;
+					
 func _on_resized() -> void:
 	var line = get_parent().get_parent()
 	
@@ -32,3 +39,7 @@ func start_flashing() -> void:
 func end_flashing() -> void:
 	is_flashing = false
 	bg.visible = false
+
+func _on_ready() -> void:
+	if (creation):
+		position.y = -5.0
