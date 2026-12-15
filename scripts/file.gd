@@ -39,6 +39,8 @@ func delete_current_line():
 		
 func move_up():
 	var index = lines.find(current_line)
+	var last_line = current_line
+	
 	if (index > 0):
 		get_current_count_obj().end_flashing()	
 		
@@ -46,9 +48,13 @@ func move_up():
 		
 		get_current_count_obj().start_flashing()
 		get_current_line_container().start_flashing()
+		
+		if (current_line.line.count() < last_line.line.count()):
+			current_index = last_line.line.count() - 1
 
 func move_down():
 	var index = lines.find(current_line)
+	var last_line = current_line
 	if (index != (lines.size() - 1) && lines.size() != 1):
 		get_current_count_obj().end_flashing()	
 		
@@ -57,6 +63,17 @@ func move_down():
 		get_current_count_obj().start_flashing()
 		get_current_line_container().start_flashing()
 		
+		if (current_line.line.count() < last_line.line.count()):
+			current_index = last_line.line.count() - 1
+
+func move_left():
+	if (current_line != null && current_index > 0):
+		current_index -= 1
+	
+func move_right():
+	if (current_line != null && current_index < (current_line.line.max_char_width + 1)):
+		current_index += 1
+			
 func line_count():
 	return lines.size()
 	

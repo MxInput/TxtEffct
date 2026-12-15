@@ -14,6 +14,20 @@ func width() -> float:
 		
 	return total
 	
+func width_at(i) -> float:
+	var total = 0.0
+	
+	var count = 0
+	for letter in letters:
+		if (count == i):
+			break
+			
+		total += letter.size.x
+		
+		count += 1
+		
+	return total
+	
 func empty() -> bool:
 	return (letters.is_empty())
 	
@@ -26,6 +40,24 @@ func count() -> int:
 func add_letter(letter_obj, letter_txt, i):
 	letters.insert(i, letter_obj)
 	text = text.insert(i, letter_txt)
+	
+func resize_after(i):
+	var count = 0
+	for letter in letters:
+		if (count < i):
+			continue
+			
+		letter.position.x = width_at(count)
+		
+		count += 1
+		
+func is_filled_at(i) -> bool:
+	return (letters.size() - 1 >= i)
+	
+func get_letter(i):
+	if (i < 0 || i > letters.size() - 1):
+		return null
+	return (letters[i])
 	
 func remove_at(str, i) -> String:
 	if (i == 0):
