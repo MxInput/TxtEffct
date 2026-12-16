@@ -1,7 +1,7 @@
 class_name File
 extends Resource
 
-var name
+var name = ""
 var lines = []
 var text = ""
 var current_line

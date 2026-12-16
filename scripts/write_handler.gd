@@ -6,6 +6,8 @@ extends Node
 
 var test_line : Control
 
+const FOLDER_PATH := "res://text_files"
+
 var file = File.new()
 
 @export var save_teller : Label
@@ -161,16 +163,34 @@ func _input(event: InputEvent) -> void:
 				file.start_selector_flash()
 				
 	if (event.is_action("Save") && event.is_pressed()):
-		file.update_txt()
+		var dir = DirAccess.open(FOLDER_PATH)
+		var err
 		
-		var path := "res://test.txt"
+		if (dir == null):
+			err = DirAccess.make_dir_recursive_absolute(FOLDER_PATH)
 		
-		var new_file = FileAccess.open(path, FileAccess.WRITE)
-		new_file.store_string(file.text)
-		
-		save_teller.text = "SAVED"
-		save_teller.path = path
-		save_teller.revert_timer.start()
+		if (dir == null && err != OK):
+			save_teller.text = "ERROR CREATING DIRECTORY"
+		else:
+			if (dir == null):
+				dir = DirAccess.open(FOLDER_PATH)
+				
+			var all_txt_files := dir.get_files()
+			var count = all_txt_files.size()
+			
+			file.update_txt()
+			
+			if (file.name == ""):
+				file.name = "file-" + str(count)
+			
+			var path = FOLDER_PATH + "/" + file.name + ".txt"
+			
+			var new_file = FileAccess.open(path, FileAccess.WRITE)
+			new_file.store_string(file.text)
+			
+			save_teller.text = "SAVED"
+			save_teller.path = path
+			save_teller.revert_timer.start()
 
 	if (event is InputEventKey && event.is_pressed()):
 		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
