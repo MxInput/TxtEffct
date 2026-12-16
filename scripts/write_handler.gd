@@ -6,7 +6,7 @@ extends Node
 
 var test_line : Control
 
-const FOLDER_PATH := "res://text_files"
+const FOLDER_PATH := "user://text_files"
 
 var file = File.new()
 
@@ -178,6 +178,8 @@ func _input(event: InputEvent) -> void:
 			var all_txt_files := dir.get_files()
 			var count = all_txt_files.size()
 			
+			var date_time := Time.get_datetime_dict_from_system()
+			
 			file.update_txt()
 			
 			if (file.name == ""):
@@ -188,9 +190,12 @@ func _input(event: InputEvent) -> void:
 			var new_file = FileAccess.open(path, FileAccess.WRITE)
 			new_file.store_string(file.text)
 			
+			file.last_saved = date_time
+			
 			save_teller.text = "SAVED"
 			save_teller.path = path
 			save_teller.revert_timer.start()
+			save_teller.time = date_time
 
 	if (event is InputEventKey && event.is_pressed()):
 		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)

@@ -2,6 +2,7 @@ class_name File
 extends Resource
 
 var name = ""
+var last_saved 
 var lines = []
 var text = ""
 var current_line
