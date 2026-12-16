@@ -3,10 +3,14 @@ extends Resource
 
 var name
 var lines = []
-var text
+var text = ""
 var current_line
 var current_index
 
+func update_txt() -> void:
+	for line in lines:
+		text += line.line.text + "\n"
+	
 func add_line(line, index) -> void:
 	lines.insert(line, index)
 
@@ -36,12 +40,12 @@ func delete_current_line():
 		current_line.queue_free()
 		if (index == 0):
 			current_line = lines[index]
-			current_index = current_line.line.count() - 1
 		elif (index > 0):
 			current_line = lines[index - 1]
-			current_index = current_line.line.count() - 1
 		
-		var found_letter = current_line.line.get_letter(index)
+		current_index = current_line.line.count() - 1
+		
+		var found_letter = current_line.line.get_letter(current_index)
 		
 		if (current_index == -1):
 			if (found_letter == null):
@@ -92,7 +96,7 @@ func move_down():
 		get_current_line_container().start_flashing()
 		
 		if (current_line.line.count() < last_line.line.count()):
-			current_index = last_line.line.count() - 1
+			current_index = current_line.line.count() - 1
 			
 		if (current_index == -1 && !current_line.line.empty()):
 			current_index = 0

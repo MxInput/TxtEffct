@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://c2lmvdob2rsfg" path="res://scripts/write_handler.gd" id="1_krot7"]
 [ext_resource type="PackedScene" uid="uid://cufcnwmfpryi1" path="res://scenes/line.tscn" id="2_u4wd2"]
 [ext_resource type="PackedScene" uid="uid://dgivpljv58etl" path="res://scenes/letter.tscn" id="3_w18ys"]
+[ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="4_reixx"]
+[ext_resource type="Script" uid="uid://hjhanjsmqfrl" path="res://scenes/save_teller.gd" id="5_uhids"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=600954626]
 
@@ -11,11 +13,12 @@ offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.062618054, 0.04511962, 0.24929392, 1)
 
-[node name="WriteHandler" type="Node" parent="." unique_id=1249516237 node_paths=PackedStringArray("container")]
+[node name="WriteHandler" type="Node" parent="." unique_id=1249516237 node_paths=PackedStringArray("container", "save_teller")]
 script = ExtResource("1_krot7")
 container = NodePath("../ScrollContainer/VBoxContainer")
 line = ExtResource("2_u4wd2")
 letter = ExtResource("3_w18ys")
+save_teller = NodePath("../SaveTeller")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=14911096]
 offset_left = 85.0
@@ -27,3 +30,20 @@ offset_bottom = 601.0
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="SaveTeller" type="Label" parent="." unique_id=425941593 node_paths=PackedStringArray("revert_timer")]
+offset_left = 17.0
+offset_top = 604.0
+offset_right = 57.0
+offset_bottom = 627.0
+theme_override_fonts/font = ExtResource("4_reixx")
+theme_override_font_sizes/font_size = 30
+text = "FILE IS UNSAVED"
+script = ExtResource("5_uhids")
+revert_timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="SaveTeller" unique_id=344580224]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="SaveTeller/Timer" to="SaveTeller" method="_on_timer_timeout"]

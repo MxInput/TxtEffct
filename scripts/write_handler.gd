@@ -8,6 +8,8 @@ var test_line : Control
 
 var file = File.new()
 
+@export var save_teller : Label
+
 func set_current_line(index) -> void:
 	file.current_line = file.get_line(index)
 	
@@ -158,6 +160,18 @@ func _input(event: InputEvent) -> void:
 				file.position_selector()
 				file.start_selector_flash()
 				
+	if (event.is_action("Save") && event.is_pressed()):
+		file.update_txt()
+		
+		var path := "res://test.txt"
+		
+		var new_file = FileAccess.open(path, FileAccess.WRITE)
+		new_file.store_string(file.text)
+		
+		save_teller.text = "SAVED"
+		save_teller.path = path
+		save_teller.revert_timer.start()
+
 	if (event is InputEventKey && event.is_pressed()):
 		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
 		
@@ -166,6 +180,11 @@ func _input(event: InputEvent) -> void:
 				if (file.current_line != null):
 					file.end_selector_flash()
 					file.get_current_count_obj().end_flashing()	
+					
+					var found_letter = file.current_line.line.get_letter(file.current_index)
+					
+					if (found_letter != null):
+						found_letter.end_flashing()
 					
 				create_line(file.line_count())
 				set_current_line(file.line_count() - 1)
