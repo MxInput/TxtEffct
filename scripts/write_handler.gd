@@ -8,10 +8,20 @@ var test_line : Control
 
 const FOLDER_PATH := "user://text_files"
 
-var file = File.new()
+var file 
 
 @export var save_teller : Label
 
+func _ready() -> void:
+	SaveHandler.load_save()
+	
+	if (SaveHandler.save_data != null):
+		if (!SaveHandler.save_data.files.is_empty()):
+			file = SaveHandler.save_data.recent_file
+			print(file.current_line)
+		else:
+			file = File.new()
+		
 func set_current_line(index) -> void:
 	file.current_line = file.get_line(index)
 	
@@ -184,7 +194,10 @@ func _input(event: InputEvent) -> void:
 			
 			if (file.name == ""):
 				file.name = "file-" + str(count)
-			
+				
+			if (file.display_name == ""):
+				file.display_name = file.name
+				
 			var path = FOLDER_PATH + "/" + file.name + ".txt"
 			
 			var new_file = FileAccess.open(path, FileAccess.WRITE)
@@ -196,6 +209,12 @@ func _input(event: InputEvent) -> void:
 			save_teller.path = path
 			save_teller.revert_timer.start()
 			save_teller.time = date_time
+			
+			if (!SaveHandler.save_data.files.has(file)):
+				SaveHandler.save_data.files.push_back(file)
+				SaveHandler.save_data.recent_file = SaveHandler.save_data.files.back()
+				
+				SaveHandler.create_save()
 
 	if (event is InputEventKey && event.is_pressed()):
 		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)

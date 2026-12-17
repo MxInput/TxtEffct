@@ -1,10 +1,10 @@
 class_name Line
 extends Resource
 
-var max_char_width = 45
+@export var max_char_width = 45
 
-var text = ""
-var letters = []
+@export var text = ""
+@export var letters = []
 	
 func width() -> float:
 	var total = 0.0

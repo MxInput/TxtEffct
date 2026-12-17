@@ -1,12 +1,13 @@
 class_name File
 extends Resource
 
-var name = ""
-var last_saved 
-var lines = []
-var text = ""
-var current_line
-var current_index
+@export var name = ""
+@export var display_name = ""
+@export var last_saved = {}
+@export var lines = []
+@export var text = ""
+@export var current_line = null
+@export var current_index = null
 
 func update_txt() -> void:
 	for line in lines:

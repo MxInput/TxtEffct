@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cufcnwmfpryi1" path="res://scenes/line.tscn" id="2_u4wd2"]
 [ext_resource type="PackedScene" uid="uid://dgivpljv58etl" path="res://scenes/letter.tscn" id="3_w18ys"]
 [ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="4_reixx"]
-[ext_resource type="Script" uid="uid://hjhanjsmqfrl" path="res://scenes/save_teller.gd" id="5_uhids"]
+[ext_resource type="Script" uid="uid://hjhanjsmqfrl" path="res://scripts/save_teller.gd" id="5_uhids"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=600954626]
 
