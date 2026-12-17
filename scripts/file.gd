@@ -5,6 +5,7 @@ extends Resource
 @export var display_name = ""
 @export var last_saved = {}
 @export var lines = []
+@export var data_lines = []
 @export var text = ""
 @export var current_line = null
 @export var current_index = null
@@ -14,7 +15,10 @@ func update_txt() -> void:
 		text += line.line.text + "\n"
 	
 func add_line(line, index) -> void:
-	lines.insert(line, index)
+	lines.insert(index, line)
+	
+func add_data_line(line, index) -> void:
+	data_lines.insert(index, line.line)
 
 func get_current_count_obj():
 	return current_line.find_child("Count")

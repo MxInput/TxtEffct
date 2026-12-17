@@ -12,14 +12,18 @@ var file
 
 @export var save_teller : Label
 
+var loading_in := true
+
 func _ready() -> void:
 	SaveHandler.load_save()
 	
 	if (SaveHandler.save_data != null):
 		if (!SaveHandler.save_data.files.is_empty()):
 			file = SaveHandler.save_data.recent_file
-			print(file.current_line)
+			recreate_file()
+			loading_in = false
 		else:
+			loading_in = false
 			file = File.new()
 		
 func set_current_line(index) -> void:
@@ -30,8 +34,17 @@ func create_line(index) -> void:
 	new_line.find_child("Count").text = str(index + 1)
 	container.add_child(new_line)
 	
-	file.add_line(index, new_line)
+	file.add_line(new_line, index)
+	if (!loading_in):
+		file.add_data_line(new_line, index)
 	
+func recreate_file() -> void:
+	var line_count := 0
+	
+	for found_line in file.data_lines:
+		create_line(line_count)
+		line_count += 1
+		
 func add_letter(representation) -> void:
 	if (file.empty()):
 		create_line(0)

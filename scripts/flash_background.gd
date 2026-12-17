@@ -5,7 +5,7 @@ var is_flashing := false
 
 @export var selector : Label
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if (is_flashing):
 		bg.color.a -= 0.005;
 		

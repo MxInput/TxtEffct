@@ -4,7 +4,7 @@ extends Label
 var is_flashing := false
 var turning_white := false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if (is_flashing):
 		if (bg.color.a >= 0.1):
 			turning_white = false;

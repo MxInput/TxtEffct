@@ -1,7 +1,7 @@
 extends Node
 
 var save_data
-const SAVE_PATH := "user://save.tres"
+const SAVE_PATH := "user://save.res"
 
 func create_save():
 	ResourceSaver.save(save_data, SAVE_PATH)

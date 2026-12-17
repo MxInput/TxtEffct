@@ -9,7 +9,7 @@ var turning_white := false
 
 var creation := false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if (is_flashing):
 		if (bg.color.a >= 0.2):
 			turning_white = false;
