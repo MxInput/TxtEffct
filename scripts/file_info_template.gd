@@ -12,9 +12,20 @@ signal load_file(sent_file)
 @export var title : LineEdit
 @export var edit_timer : Timer
 
+var theme_handler : Node
+
+signal was_created(obj)
+
 func _ready() -> void:
 	list_handler = root.find_child("CanvasLayer", true, false).find_child("ListHandler", true, false)
 	load_file.connect(list_handler.load_from_menu)
+	
+	theme_handler = root.find_child("CanvasLayer", true, false).find_child("ThemeHandler", true, false)
+	
+	was_created.connect(theme_handler.change_file_temp)
+	
+	if (theme_handler.already_run):
+		was_created.emit(self)
 	
 func _on_load_button_down() -> void:
 	load_file.emit(file)

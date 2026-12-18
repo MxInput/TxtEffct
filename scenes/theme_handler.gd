@@ -38,6 +38,16 @@ func _ready() -> void:
 
 	already_run = true
 	
+func change_file_temp(temp) -> void:
+	if (!SaveHandler.settings_data.dark):			
+		temp.color = light_template_color
+			
+		temp.find_child("Load").add_theme_color_override("font_color", light_button_color)
+		temp.find_child("Load").add_theme_color_override("font_hover_color", light_text_color)
+		temp.find_child("Load").add_theme_color_override("font_pressed_color", light_text_color)
+			
+		temp.find_child("DateModified").add_theme_color_override("font_color", light_text_color)
+		
 func change_letter(letter) -> void:
 	if (!SaveHandler.settings_data.dark):			
 		letter.add_theme_color_override("font_color", light_text_color)

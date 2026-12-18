@@ -14,6 +14,7 @@ var remade := false
 var destoryed_storage : Node
 var mute_handler : Node
 var theme_handler : Node
+var write_handler : Node
 
 signal was_created(letter)
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 	destoryed_storage = root.find_child("CanvasLayer", true, false).find_child("DestroyedLetterSfx", true, false)
 	mute_handler = root.find_child("CanvasLayer", true, false).find_child("MuteHandler", true, false)
 	theme_handler = root.find_child("CanvasLayer", true, false).find_child("ThemeHandler", true, false)
+	write_handler = root.find_child("CanvasLayer", true, false).find_child("WriteHandler", true, false)
 	
 	was_created.connect(theme_handler.change_letter)
 	
@@ -75,5 +77,5 @@ func _on_tree_exiting() -> void:
 	destoryed_storage.add_child(click_player)
 	click_player.owner = destoryed_storage
 	
-	if (click_player.is_inside_tree()):
+	if (click_player.is_inside_tree() && !write_handler.loading_in):
 		click_player.play()

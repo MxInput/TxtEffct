@@ -9,10 +9,10 @@ extends Node
 func load_from_menu(file):
 	if (file != write_handler.file):
 		var path = write_handler.FOLDER_PATH + "/" + file.name + ".txt"
+		write_handler.loading_in = true
 		write_handler.restart_file()
 		write_handler.file = file
 		SaveHandler.save_data.recent_file = file
-		write_handler.loading_in = true
 		write_handler.recreate_file()
 		save_teller.update_save_info(file.last_saved, path)
 	
@@ -70,7 +70,7 @@ func create_new_template(found_file):
 	if (found_time.year < 10):
 		yr_txt = yr_txt.indent("0")	
 			
-		file_teller.find_child("DateModified").text += " ON " + mo_txt + "/" + day_txt + "/" + yr_txt + " AT " + hr_txt + ":" + min_txt + ":" + sec_txt + " " + ending
+	file_teller.find_child("DateModified").text += " ON " + mo_txt + "/" + day_txt + "/" + yr_txt + " AT " + hr_txt + ":" + min_txt + ":" + sec_txt + " " + ending
 		
 func create_templates(save_data):
 	for found_file in save_data.files:
