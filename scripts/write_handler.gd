@@ -299,6 +299,7 @@ func _input(event: InputEvent) -> void:
 			
 			if (!SaveHandler.save_data.files.has(file)):
 				SaveHandler.save_data.files.push_back(file)
+				list_handler.create_new_template(file)
 			else:
 				var file_index = SaveHandler.save_data.files.find(file)
 				SaveHandler.save_data.files[file_index] = file 

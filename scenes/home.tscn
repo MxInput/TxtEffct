@@ -102,11 +102,12 @@ script = ExtResource("7_mahjx")
 home = NodePath("../Home")
 file_list = NodePath("../FileList")
 
-[node name="ListHandler" type="Node" parent="." unique_id=1895116099 node_paths=PackedStringArray("file_list", "write_handler")]
+[node name="ListHandler" type="Node" parent="." unique_id=1895116099 node_paths=PackedStringArray("file_list", "write_handler", "save_teller")]
 script = ExtResource("7_4fycn")
 file_info_temp = ExtResource("3_yxilm")
 file_list = NodePath("../FileList/ScrollContainer/VBoxContainer")
 write_handler = NodePath("../WriteHandler")
+save_teller = NodePath("../Home/SaveTeller")
 
 [connection signal="timeout" from="Home/SaveTeller/Timer" to="Home/SaveTeller" method="_on_timer_timeout"]
 [connection signal="button_down" from="Home/ListOpener" to="MenuHandler" method="_on_list_opener_button_down"]
