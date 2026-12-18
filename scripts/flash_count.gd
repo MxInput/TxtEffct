@@ -4,6 +4,18 @@ extends Label
 var is_flashing := false
 var turning_white := false
 
+var theme_handler : Node
+
+signal was_created(obj)
+
+@onready var root = get_tree().root
+
+func _ready() -> void:
+	theme_handler = root.find_child("CanvasLayer", true, false).find_child("ThemeHandler", true, false)
+	
+	was_created.connect(theme_handler.change_count)
+	was_created.emit(self)
+	
 func _process(_delta: float) -> void:
 	if (is_flashing):
 		if (bg.color.a >= 0.1):

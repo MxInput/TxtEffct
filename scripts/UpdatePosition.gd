@@ -13,12 +13,19 @@ var remade := false
 @export var click_player : AudioStreamPlayer
 var destoryed_storage : Node
 var mute_handler : Node
+var theme_handler : Node
+
+signal was_created(letter)
 
 @onready var root = get_tree().root
 
 func _ready() -> void:
 	destoryed_storage = root.find_child("CanvasLayer", true, false).find_child("DestroyedLetterSfx", true, false)
 	mute_handler = root.find_child("CanvasLayer", true, false).find_child("MuteHandler", true, false)
+	theme_handler = root.find_child("CanvasLayer", true, false).find_child("ThemeHandler", true, false)
+	
+	was_created.connect(theme_handler.change_letter)
+	was_created.emit(self)
 	
 	mute_handler.audio_players.push_back(click_player)
 	

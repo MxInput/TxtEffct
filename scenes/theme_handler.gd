@@ -4,11 +4,13 @@ extends Node
 @export var dark_text_color : Color
 @export var dark_button_color : Color
 @export var dark_template_color : Color
+@export var dark_highlight_color : Color
 
 @export var light_background_color : Color
 @export var light_text_color : Color
 @export var light_button_color : Color
 @export var light_template_color : Color
+@export var light_highlight_color : Color
 
 @export var list_open_btn : Button
 @export var list_close_btn : Button
@@ -31,7 +33,23 @@ extends Node
 func _ready() -> void:
 	SaveHandler.load_settings()
 	swap()
+
+func change_letter(letter) -> void:
+	if (!SaveHandler.settings_data.dark):
+		letter.add_theme_color_override("font_color", light_text_color)
+					
+		letter.find_child("Background").color.r = light_highlight_color.r
+		letter.find_child("Background").color.g = light_highlight_color.g
+		letter.find_child("Background").color.b = light_highlight_color.b
 	
+func change_count(count) -> void:
+	if (!SaveHandler.settings_data.dark):
+		count.add_theme_color_override("font_color", light_text_color)
+					
+		count.find_child("Flash").color.r = light_highlight_color.r
+		count.find_child("Flash").color.g = light_highlight_color.g
+		count.find_child("Flash").color.b = light_highlight_color.b
+			
 func swap() -> void:
 	if (SaveHandler.settings_data.dark):
 		theme_btn.text = "LIGHT"
@@ -58,13 +76,17 @@ func swap() -> void:
 		for line in line_list.get_children():
 			var count = line.find_child("Count")
 			count.add_theme_color_override("font_color", dark_text_color)
-			count.find_child("Flash").color.r = dark_text_color.r
-			count.find_child("Flash").color.g = dark_text_color.g
-			count.find_child("Flash").color.b = dark_text_color.b
+			count.find_child("Flash").color.r = dark_highlight_color.r
+			count.find_child("Flash").color.g = dark_highlight_color.g
+			count.find_child("Flash").color.b = dark_highlight_color.b
 			
 			for letter in line.find_child("Container").get_children():
 				if (letter is Label):
 					letter.add_theme_color_override("font_color", dark_text_color)
+					
+					letter.find_child("Background").color.r = dark_highlight_color.r
+					letter.find_child("Background").color.g = dark_highlight_color.g
+					letter.find_child("Background").color.b = dark_highlight_color.b
 	else:
 		theme_btn.text = "DARK"
 		
@@ -90,13 +112,17 @@ func swap() -> void:
 		for line in line_list.get_children():
 			var count = line.find_child("Count")
 			count.add_theme_color_override("font_color", light_text_color)
-			count.find_child("Flash").color.r = light_text_color.r
-			count.find_child("Flash").color.g = light_text_color.g
-			count.find_child("Flash").color.g = light_text_color.g
+			count.find_child("Flash").color.r = light_highlight_color.r
+			count.find_child("Flash").color.g = light_highlight_color.g
+			count.find_child("Flash").color.b = light_highlight_color.b
 			
 			for letter in line.find_child("Container").get_children():
 				if (letter is Label):
 					letter.add_theme_color_override("font_color", light_text_color)
+					
+					letter.find_child("Background").color.r = light_highlight_color.r
+					letter.find_child("Background").color.g = light_highlight_color.g
+					letter.find_child("Background").color.b = light_highlight_color.b
 				
 func _on_theme_button_down() -> void:
 	SaveHandler.settings_data.dark = !SaveHandler.settings_data.dark
