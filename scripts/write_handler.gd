@@ -13,14 +13,21 @@ var file
 @export var save_teller : Label
 
 var loading_in := true
+
+signal loaded_file(date, path)
 	
 func _ready() -> void:
+	loaded_file.connect(save_teller.update_save_info)
 	SaveHandler.load_save()
 	
 	if (SaveHandler.save_data != null):
 		if (!SaveHandler.save_data.files.is_empty()):
 			file = SaveHandler.save_data.recent_file
 			recreate_file()
+			
+			var path = FOLDER_PATH + "/" + file.name + ".txt"
+			
+			loaded_file.emit(file.last_saved, path)
 			loading_in = false
 		else:
 			loading_in = false
