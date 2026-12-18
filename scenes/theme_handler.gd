@@ -30,20 +30,24 @@ extends Node
 
 @export var line_list : VBoxContainer
 
+var already_run := false
+
 func _ready() -> void:
 	SaveHandler.load_settings()
 	swap()
 
+	already_run = true
+	
 func change_letter(letter) -> void:
-	if (!SaveHandler.settings_data.dark):
+	if (!SaveHandler.settings_data.dark):			
 		letter.add_theme_color_override("font_color", light_text_color)
 					
 		letter.find_child("Background").color.r = light_highlight_color.r
 		letter.find_child("Background").color.g = light_highlight_color.g
 		letter.find_child("Background").color.b = light_highlight_color.b
 	
-func change_count(count) -> void:
-	if (!SaveHandler.settings_data.dark):
+func change_count(count) -> void:	
+	if (!SaveHandler.settings_data.dark):	
 		count.add_theme_color_override("font_color", light_text_color)
 					
 		count.find_child("Flash").color.r = light_highlight_color.r
@@ -65,7 +69,7 @@ func swap() -> void:
 		save_teller.add_theme_color_override("font_color", dark_text_color)
 		
 		for file in file_list.get_children():
-			file.color = dark_background_color
+			file.color = dark_template_color
 			
 			file.find_child("Load").add_theme_color_override("font_color", dark_button_color)
 			file.find_child("Load").add_theme_color_override("font_hover_color", dark_text_color)
@@ -101,7 +105,7 @@ func swap() -> void:
 		save_teller.add_theme_color_override("font_color", light_text_color)
 		
 		for file in file_list.get_children():
-			file.color = light_background_color
+			file.color = light_template_color
 			
 			file.find_child("Load").add_theme_color_override("font_color", light_button_color)
 			file.find_child("Load").add_theme_color_override("font_hover_color", light_text_color)

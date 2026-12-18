@@ -25,7 +25,9 @@ func _ready() -> void:
 	theme_handler = root.find_child("CanvasLayer", true, false).find_child("ThemeHandler", true, false)
 	
 	was_created.connect(theme_handler.change_letter)
-	was_created.emit(self)
+	
+	if (theme_handler.already_run):
+		was_created.emit(self)
 	
 	mute_handler.audio_players.push_back(click_player)
 	

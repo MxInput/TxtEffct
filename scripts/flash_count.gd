@@ -14,7 +14,9 @@ func _ready() -> void:
 	theme_handler = root.find_child("CanvasLayer", true, false).find_child("ThemeHandler", true, false)
 	
 	was_created.connect(theme_handler.change_count)
-	was_created.emit(self)
+	
+	if (theme_handler.already_run):
+		was_created.emit(self)
 	
 func _process(_delta: float) -> void:
 	if (is_flashing):
