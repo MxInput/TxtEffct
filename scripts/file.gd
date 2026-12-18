@@ -38,11 +38,13 @@ func get_selector():
 func delete_current_line():
 	if (lines.size() == 1):
 		lines.clear()
+		data_lines.clear()
 		current_line.queue_free()
 		current_line = null
 	elif (lines.size() > 1):
 		var index = lines.find(current_line)
 		lines.erase(current_line)
+		data_lines.remove_at(index)
 		current_line.queue_free()
 		if (index == 0):
 			current_line = lines[index]

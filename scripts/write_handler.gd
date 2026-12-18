@@ -13,7 +13,7 @@ var file
 @export var save_teller : Label
 
 var loading_in := true
-
+	
 func _ready() -> void:
 	SaveHandler.load_save()
 	
@@ -60,11 +60,26 @@ func recreate_file() -> void:
 		
 	if (file.lines.size() == 0):
 		file.current_line = null
-		
-	if (file.current_line.line.empty()):
-		file.current_index = -1
 	else:
-		file.current_index = file.current_line.line.count() - 1
+		file.get_current_count_obj().start_flashing()
+		
+	if (file.current_line != null):
+		if (file.current_line.line.empty()):
+			file.current_index = -1
+			file.position_selector()
+			file.start_selector_flash()
+		else:
+			if (file.current_line.line.count() >= file.current_line.line.max_char_width):
+				file.current_index = file.current_line.line.count() - 1
+				file.current_line.line.get_letter(file.current_line.line.count() - 1).start_flashing()
+			elif (file.current_line.line.count() == 0):
+				file.current_index = 1
+				file.position_selector()
+				file.start_selector_flash()
+			else:
+				file.current_index = file.current_line.line.count()
+				file.position_selector()
+				file.start_selector_flash()
 	
 func remake_letter(representation) -> void:
 	var new_letter = letter.instantiate()
@@ -77,7 +92,7 @@ func remake_letter(representation) -> void:
 	else:
 		file.current_index += 1
 	
-	file.current_line.line.add_letter(new_letter, representation, file.current_line.line.count())
+	file.current_line.line.add_letter(new_letter, file.current_line.line.count())
 		
 func add_letter(representation) -> void:
 	if (file.empty()):
@@ -114,7 +129,7 @@ func add_letter(representation) -> void:
 	else:
 		file.current_index += 1
 	
-	file.current_line.line.add_letter(new_letter, representation, file.current_line.line.count())
+	file.current_line.line.add_letter(new_letter, file.current_line.line.count())
 	file.current_line.line.add_data_letter(representation, file.current_line.line.count() - 1)
 	
 	file.position_selector()
@@ -131,11 +146,13 @@ func change_letter(representation) -> void:
 		if (!file.current_line.line.is_full()):
 			file.current_index += 1
 		else:
+			var line_count = file.line_count()
+			
 			file.get_current_count_obj().end_flashing()	
 			file.end_selector_flash()
 			
-			create_line(0)
-			set_current_line(0)
+			create_line(line_count)
+			set_current_line(line_count)
 			file.get_current_count_obj().start_flashing()
 			file.get_current_line_container().start_flashing()
 			

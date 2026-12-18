@@ -38,7 +38,7 @@ func is_full() -> bool:
 func count() -> int:
 	return (letters.size())
 	
-func add_letter(letter_obj, letter_txt, i):
+func add_letter(letter_obj, i):
 	letters.insert(i, letter_obj)
 	
 func add_data_letter(letter_txt, i):
