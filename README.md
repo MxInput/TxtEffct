@@ -2,7 +2,7 @@
 
 ## TxtEffct
 
-A simple word processor created in Godot.
+A simple word processor created in Godot. Now it has saving functionality that saves your notes within the program via Godot Resources and also saves them as .txt files.
 
 #### Try it out: https://mxinput.itch.io/txteffct
 
@@ -17,3 +17,5 @@ A simple word processor created in Godot.
 - Move between lines with the up and down arrow keys
 - Enter creates new lines
 - Backspace deletes characters and empty lines
+- CTRL + N creates a new file
+- CTRL + S saves a current file
