@@ -42,9 +42,9 @@ func _ready() -> void:
 func restart_file() -> void:
 	file = File.new()
 	
-	for line in container.get_children():
-		container.remove_child(line)
-		line.queue_free()
+	for found_line in container.get_children():
+		container.remove_child(found_line)
+		found_line.queue_free()
 		
 func set_current_line(index) -> void:
 	file.current_line = file.get_line(index)
@@ -107,7 +107,7 @@ func remake_letter(representation) -> void:
 	file.get_current_line_container().add_child(new_letter)
 	new_letter.position.x = file.current_line.line.width()
 	new_letter.text = representation
-	new_letter.size.x = clampi(new_letter.get_minimum_size().x, 11, 60)
+	new_letter.size.x = clampi(floor(new_letter.get_minimum_size()).x, 11, 60)
 	
 	if (file.current_index == -1):
 		file.current_index = 1
