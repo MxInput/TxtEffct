@@ -25,7 +25,32 @@ func update_save_info(new_time, new_path) -> void:
 		elif (actual_hour > 12):
 			actual_hour -= 12
 			
-		text += " ON " + str(new_time.month) + "/" + str(new_time.day) + "/" + str(new_time.year) + " AT " + str(actual_hour) + ":" + str(new_time.minute) + ":" + str(new_time.second) + " " + ending
+		var hr_txt = str(actual_hour)
+		var min_txt = str(new_time.minute)
+		var sec_txt = str(new_time.second)
+		var mo_txt = str(new_time.month)
+		var day_txt = str(new_time.day)
+		var yr_txt = str(new_time.year)
+		
+		if (actual_hour < 10):
+			hr_txt = hr_txt.indent("0")
+			
+		if (new_time.minute < 10):
+			min_txt = min_txt.indent("0")
+		
+		if (new_time.second < 10):
+			sec_txt = sec_txt.indent("0")	
+			
+		if (new_time.month < 10):
+			mo_txt = mo_txt.indent("0")
+			
+		if (new_time.day < 10):
+			day_txt = day_txt.indent("0")
+		
+		if (new_time.year < 10):
+			yr_txt = yr_txt.indent("0")	
+			
+		text += " ON " + mo_txt + "/" + day_txt + "/" + yr_txt + " AT " + hr_txt + ":" + min_txt + ":" + sec_txt + " " + ending
 	
 func _on_timer_timeout() -> void:
 	update_save_info(time, path)
