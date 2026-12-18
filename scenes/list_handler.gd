@@ -7,8 +7,10 @@ extends Node
 
 func load_from_menu(file):
 	if (file != write_handler.file):
-		print("need to loaad")
-	pass
+		write_handler.file = file
+		SaveHandler.save_data.recent_file = file
+		write_handler.loading_in = true
+		write_handler.recreate_file()
 	
 func create_templates(save_data):
 	for found_file in save_data.files:
