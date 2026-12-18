@@ -14,10 +14,14 @@ var file
 
 var loading_in := true
 
+@export var list_handler : Node
+
 signal loaded_file(date, path)
+signal finished_loading(save_data)
 	
 func _ready() -> void:
 	loaded_file.connect(save_teller.update_save_info)
+	finished_loading.connect(list_handler.create_templates)
 	SaveHandler.load_save()
 	
 	if (SaveHandler.save_data != null):
@@ -32,6 +36,8 @@ func _ready() -> void:
 		else:
 			loading_in = false
 			file = File.new()
+			
+	finished_loading.emit(SaveHandler.save_data)
 		
 func set_current_line(index) -> void:
 	file.current_line = file.get_line(index)

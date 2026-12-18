@@ -3,47 +3,111 @@
 [ext_resource type="Script" uid="uid://c2lmvdob2rsfg" path="res://scripts/write_handler.gd" id="1_krot7"]
 [ext_resource type="PackedScene" uid="uid://cufcnwmfpryi1" path="res://scenes/line.tscn" id="2_u4wd2"]
 [ext_resource type="PackedScene" uid="uid://dgivpljv58etl" path="res://scenes/letter.tscn" id="3_w18ys"]
+[ext_resource type="PackedScene" uid="uid://dhyr6i1b0ivbi" path="res://scenes/file_info_template.tscn" id="3_yxilm"]
 [ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="4_reixx"]
 [ext_resource type="Script" uid="uid://hjhanjsmqfrl" path="res://scripts/save_teller.gd" id="5_uhids"]
+[ext_resource type="Script" uid="uid://ttsvkqpyd7ni" path="res://scenes/list_handler.gd" id="7_4fycn"]
+[ext_resource type="Script" uid="uid://b1w5vr1nw1y5g" path="res://scenes/menu_handler.gd" id="7_mahjx"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=600954626]
 
-[node name="Background" type="ColorRect" parent="." unique_id=333241441]
+[node name="Home" type="ColorRect" parent="." unique_id=333241441]
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.062618054, 0.04511962, 0.24929392, 1)
 
-[node name="WriteHandler" type="Node" parent="." unique_id=1249516237 node_paths=PackedStringArray("container", "save_teller")]
-script = ExtResource("1_krot7")
-container = NodePath("../ScrollContainer/VBoxContainer")
-line = ExtResource("2_u4wd2")
-letter = ExtResource("3_w18ys")
-save_teller = NodePath("../SaveTeller")
-
-[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=14911096]
+[node name="ScrollContainer" type="ScrollContainer" parent="Home" unique_id=14911096]
+layout_mode = 0
 offset_left = 85.0
 offset_top = 136.0
 offset_right = 1086.0
 offset_bottom = 601.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2002943498]
+[node name="VBoxContainer" type="VBoxContainer" parent="Home/ScrollContainer" unique_id=2002943498]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="SaveTeller" type="Label" parent="." unique_id=425941593 node_paths=PackedStringArray("revert_timer")]
+[node name="SaveTeller" type="Label" parent="Home" unique_id=425941593 node_paths=PackedStringArray("revert_timer")]
+layout_mode = 0
 offset_left = 17.0
 offset_top = 604.0
-offset_right = 57.0
-offset_bottom = 627.0
+offset_right = 172.0
+offset_bottom = 631.0
 theme_override_fonts/font = ExtResource("4_reixx")
 theme_override_font_sizes/font_size = 30
 text = "FILE IS UNSAVED"
 script = ExtResource("5_uhids")
 revert_timer = NodePath("Timer")
 
-[node name="Timer" type="Timer" parent="SaveTeller" unique_id=344580224]
+[node name="Timer" type="Timer" parent="Home/SaveTeller" unique_id=344580224]
 wait_time = 0.5
 one_shot = true
 
-[connection signal="timeout" from="SaveTeller/Timer" to="SaveTeller" method="_on_timer_timeout"]
+[node name="ListOpener" type="Button" parent="Home" unique_id=628557800]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.9101693, 0.7802662, 0.6399672, 1)
+theme_override_fonts/font = ExtResource("4_reixx")
+theme_override_font_sizes/font_size = 32
+text = "FILE LIST"
+flat = true
+
+[node name="FileList" type="ColorRect" parent="." unique_id=1752770049]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.062618054, 0.04511962, 0.24929392, 1)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="FileList" unique_id=1510395307]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -232.5
+offset_right = 315.0
+offset_bottom = 232.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FileList/ScrollContainer" unique_id=1118005407]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ListCloser" type="Button" parent="FileList" unique_id=1674204960]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.9101693, 0.7802662, 0.6399672, 1)
+theme_override_fonts/font = ExtResource("4_reixx")
+theme_override_font_sizes/font_size = 32
+text = "BACK"
+flat = true
+
+[node name="WriteHandler" type="Node" parent="." unique_id=1249516237 node_paths=PackedStringArray("container", "save_teller", "list_handler")]
+script = ExtResource("1_krot7")
+container = NodePath("../Home/ScrollContainer/VBoxContainer")
+line = ExtResource("2_u4wd2")
+letter = ExtResource("3_w18ys")
+save_teller = NodePath("../Home/SaveTeller")
+list_handler = NodePath("../ListHandler")
+
+[node name="MenuHandler" type="Node" parent="." unique_id=146860716 node_paths=PackedStringArray("home", "file_list")]
+script = ExtResource("7_mahjx")
+home = NodePath("../Home")
+file_list = NodePath("../FileList")
+
+[node name="ListHandler" type="Node" parent="." unique_id=1895116099 node_paths=PackedStringArray("file_list", "write_handler")]
+script = ExtResource("7_4fycn")
+file_info_temp = ExtResource("3_yxilm")
+file_list = NodePath("../FileList/ScrollContainer/VBoxContainer")
+write_handler = NodePath("../WriteHandler")
+
+[connection signal="timeout" from="Home/SaveTeller/Timer" to="Home/SaveTeller" method="_on_timer_timeout"]
+[connection signal="button_down" from="Home/ListOpener" to="MenuHandler" method="_on_list_opener_button_down"]
+[connection signal="button_down" from="FileList/ListCloser" to="MenuHandler" method="_on_list_closer_button_down"]

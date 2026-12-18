@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dhyr6i1b0ivbi"]
+
+[ext_resource type="Script" uid="uid://b3c8cabbv4g12" path="res://scenes/file_info_template.gd" id="1_hgplh"]
+[ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="1_pmuga"]
+
+[node name="FileInfoTemplate" type="ColorRect" unique_id=1860110259]
+custom_minimum_size = Vector2(630, 100)
+offset_right = 419.0
+offset_bottom = 100.0
+color = Color(0.20027003, 0.16021577, 0.6050246, 1)
+script = ExtResource("1_hgplh")
+
+[node name="Title" type="LineEdit" parent="." unique_id=1247787026]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -302.0
+offset_top = 8.0
+offset_right = 302.0
+offset_bottom = 39.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_pmuga")
+placeholder_text = "Enter File Name Here"
+
+[node name="Load" type="Button" parent="." unique_id=1036509185]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -59.0
+offset_right = 187.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9101693, 0.7802662, 0.6399672, 1)
+theme_override_fonts/font = ExtResource("1_pmuga")
+theme_override_font_sizes/font_size = 32
+text = "LOAD FILE"
+flat = true
+
+[node name="DateModified" type="Label" parent="." unique_id=1521342230]
+custom_minimum_size = Vector2(480, 52)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -481.0
+offset_top = -52.0
+offset_right = -1.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_pmuga")
+theme_override_font_sizes/font_size = 22
+text = "LAST MODIFIED 10/19/0009 AT 10:24:20 PM"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
