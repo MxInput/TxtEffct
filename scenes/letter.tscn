@@ -31,5 +31,5 @@ letter = NodePath("..")
 
 [connection signal="ready" from="." to="." method="_on_ready"]
 [connection signal="resized" from="." to="." method="_on_resized"]
-[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
 [connection signal="finished" from="ClickPlayer" to="ClickPlayer" method="_on_finished"]

@@ -58,10 +58,13 @@ func _on_ready() -> void:
 	if (creation):
 		click_player.play()
 		position.y = -5.0
-
-func _on_tree_exited() -> void:
+		
+func _on_tree_exiting() -> void:
 	remove_child(click_player)
 	click_player.owner = null
+	
 	destoryed_storage.add_child(click_player)
 	click_player.owner = destoryed_storage
-	click_player.play()
+	
+	if (click_player.is_inside_tree()):
+		click_player.play()
