@@ -8,6 +8,7 @@ var turning_white := false
 @export var origin_y := 0.0
 
 var creation := false
+var remade := false
 
 func _process(_delta: float) -> void:
 	if (is_flashing):
@@ -25,10 +26,11 @@ func _process(_delta: float) -> void:
 		position.y += 0.5;
 					
 func _on_resized() -> void:
-	var line = get_parent().get_parent()
+	if (!remade):
+		var line = get_parent().get_parent()
 	
-	position.x = line.line.width() - size.x
-	bg.size.x = size.x
+		position.x = line.line.width() - size.x
+		bg.size.x = size.x
 
 func start_flashing() -> void:
 	turning_white = false

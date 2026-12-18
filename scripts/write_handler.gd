@@ -82,10 +82,12 @@ func recreate_file() -> void:
 				file.start_selector_flash()
 	
 func remake_letter(representation) -> void:
-	var new_letter = letter.instantiate()
+	var new_letter : Label = letter.instantiate() 
+	new_letter.remade = true
 	file.get_current_line_container().add_child(new_letter)
 	new_letter.position.x = file.current_line.line.width()
 	new_letter.text = representation
+	new_letter.size.x = clampi(new_letter.get_minimum_size().x, 11, 60)
 	
 	if (file.current_index == -1):
 		file.current_index = 1
@@ -277,10 +279,14 @@ func _input(event: InputEvent) -> void:
 			
 			if (!SaveHandler.save_data.files.has(file)):
 				SaveHandler.save_data.files.push_back(file)
-				SaveHandler.save_data.recent_file = SaveHandler.save_data.files.back()
+			else:
+				var file_index = SaveHandler.save_data.files.find(file)
+				SaveHandler.save_data.files[file_index] = file 
 				
-				SaveHandler.create_save()
-
+			SaveHandler.save_data.recent_file = SaveHandler.save_data.files.back()
+				
+			SaveHandler.create_save()
+			
 	if (event is InputEventKey && event.is_pressed()):
 		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
 		
