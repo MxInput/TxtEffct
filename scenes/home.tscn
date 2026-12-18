@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://hjhanjsmqfrl" path="res://scripts/save_teller.gd" id="5_uhids"]
 [ext_resource type="Script" uid="uid://ttsvkqpyd7ni" path="res://scenes/list_handler.gd" id="7_4fycn"]
 [ext_resource type="Script" uid="uid://b1w5vr1nw1y5g" path="res://scenes/menu_handler.gd" id="7_mahjx"]
+[ext_resource type="Script" uid="uid://celmq47skkke4" path="res://scenes/mute_handler.gd" id="9_vc333"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=600954626]
 
@@ -52,6 +53,17 @@ theme_override_colors/font_color = Color(0.9101693, 0.7802662, 0.6399672, 1)
 theme_override_fonts/font = ExtResource("4_reixx")
 theme_override_font_sizes/font_size = 32
 text = "FILE LIST"
+flat = true
+
+[node name="Mute" type="Button" parent="Home" unique_id=1353029864]
+layout_mode = 0
+offset_left = 144.0
+offset_right = 294.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.9101693, 0.7802662, 0.6399672, 1)
+theme_override_fonts/font = ExtResource("4_reixx")
+theme_override_font_sizes/font_size = 32
+text = "MUTE"
 flat = true
 
 [node name="FileList" type="ColorRect" parent="." unique_id=1752770049]
@@ -111,6 +123,11 @@ save_teller = NodePath("../Home/SaveTeller")
 
 [node name="DestroyedLetterSfx" type="Node" parent="." unique_id=2111954435]
 
+[node name="MuteHandler" type="Node" parent="." unique_id=2082759412 node_paths=PackedStringArray("mute_btn")]
+script = ExtResource("9_vc333")
+mute_btn = NodePath("../Home/Mute")
+
 [connection signal="timeout" from="Home/SaveTeller/Timer" to="Home/SaveTeller" method="_on_timer_timeout"]
 [connection signal="button_down" from="Home/ListOpener" to="MenuHandler" method="_on_list_opener_button_down"]
+[connection signal="button_down" from="Home/Mute" to="MuteHandler" method="_on_mute_button_down"]
 [connection signal="button_down" from="FileList/ListCloser" to="MenuHandler" method="_on_list_closer_button_down"]

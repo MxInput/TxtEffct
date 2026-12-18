@@ -12,11 +12,15 @@ var remade := false
 
 @export var click_player : AudioStreamPlayer
 var destoryed_storage : Node
+var mute_handler : Node
 
 @onready var root = get_tree().root
 
 func _ready() -> void:
 	destoryed_storage = root.find_child("CanvasLayer", true, false).find_child("DestroyedLetterSfx", true, false)
+	mute_handler = root.find_child("CanvasLayer", true, false).find_child("MuteHandler", true, false)
+	
+	mute_handler.audio_players.push_back(click_player)
 	
 func _process(_delta: float) -> void:
 	if (is_flashing):
