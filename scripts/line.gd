@@ -5,6 +5,7 @@ extends Resource
 
 @export var text = ""
 @export var letters = []
+@export var data_letters = []
 	
 func width() -> float:
 	var total = 0.0
@@ -39,7 +40,10 @@ func count() -> int:
 	
 func add_letter(letter_obj, letter_txt, i):
 	letters.insert(i, letter_obj)
+	
+func add_data_letter(letter_txt, i):
 	text = text.insert(i, letter_txt)
+	data_letters.insert(i, letter_txt)
 	
 func resize_after(i):
 	var letter_count = 0

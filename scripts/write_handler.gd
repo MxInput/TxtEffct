@@ -41,9 +41,43 @@ func create_line(index) -> void:
 func recreate_file() -> void:
 	var line_count := 0
 	
+	file.lines.clear()
+	
 	for found_line in file.data_lines:
 		create_line(line_count)
+		var created_line = file.lines.back()
+		created_line.line = found_line
+		
+		found_line.letters.clear()
+		file.current_index = -1
+		
+		file.current_line = created_line
+		
+		for data_letter in found_line.data_letters:
+			remake_letter(data_letter)
+			
 		line_count += 1
+		
+	if (file.lines.size() == 0):
+		file.current_line = null
+		
+	if (file.current_line.line.empty()):
+		file.current_index = -1
+	else:
+		file.current_index = file.current_line.line.count() - 1
+	
+func remake_letter(representation) -> void:
+	var new_letter = letter.instantiate()
+	file.get_current_line_container().add_child(new_letter)
+	new_letter.position.x = file.current_line.line.width()
+	new_letter.text = representation
+	
+	if (file.current_index == -1):
+		file.current_index = 1
+	else:
+		file.current_index += 1
+	
+	file.current_line.line.add_letter(new_letter, representation, file.current_line.line.count())
 		
 func add_letter(representation) -> void:
 	if (file.empty()):
@@ -81,6 +115,7 @@ func add_letter(representation) -> void:
 		file.current_index += 1
 	
 	file.current_line.line.add_letter(new_letter, representation, file.current_line.line.count())
+	file.current_line.line.add_data_letter(representation, file.current_line.line.count() - 1)
 	
 	file.position_selector()
 	file.start_selector_flash()
