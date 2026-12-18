@@ -9,13 +9,14 @@
 [ext_resource type="Script" uid="uid://ttsvkqpyd7ni" path="res://scripts/list_handler.gd" id="7_4fycn"]
 [ext_resource type="Script" uid="uid://b1w5vr1nw1y5g" path="res://scripts/menu_handler.gd" id="7_mahjx"]
 [ext_resource type="Script" uid="uid://celmq47skkke4" path="res://scripts/mute_handler.gd" id="9_vc333"]
+[ext_resource type="Script" uid="uid://byed0ft1w7dec" path="res://scenes/theme_handler.gd" id="10_hhep5"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=600954626]
 
 [node name="Home" type="ColorRect" parent="." unique_id=333241441]
 offset_right = 1152.0
 offset_bottom = 648.0
-color = Color(0.062618054, 0.04511962, 0.24929392, 1)
+color = Color(0.96862745, 0.92156863, 0.8980392, 1)
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Home" unique_id=14911096]
 layout_mode = 0
@@ -35,6 +36,7 @@ offset_left = 17.0
 offset_top = 604.0
 offset_right = 172.0
 offset_bottom = 631.0
+theme_override_colors/font_color = Color(0.28235295, 0.29411766, 0.41568628, 1)
 theme_override_fonts/font = ExtResource("4_reixx")
 theme_override_font_sizes/font_size = 30
 text = "FILE IS UNSAVED"
@@ -49,7 +51,7 @@ one_shot = true
 layout_mode = 0
 offset_right = 150.0
 offset_bottom = 50.0
-theme_override_colors/font_color = Color(0.9101693, 0.7802662, 0.6399672, 1)
+theme_override_colors/font_color = Color(0.5764706, 0.5803922, 0.64705884, 1)
 theme_override_fonts/font = ExtResource("4_reixx")
 theme_override_font_sizes/font_size = 32
 text = "FILE LIST"
@@ -57,13 +59,24 @@ flat = true
 
 [node name="Mute" type="Button" parent="Home" unique_id=1353029864]
 layout_mode = 0
-offset_left = 144.0
-offset_right = 294.0
+offset_left = 150.0
+offset_right = 300.0
 offset_bottom = 50.0
-theme_override_colors/font_color = Color(0.9101693, 0.7802662, 0.6399672, 1)
+theme_override_colors/font_color = Color(0.5764706, 0.5803922, 0.64705884, 1)
 theme_override_fonts/font = ExtResource("4_reixx")
 theme_override_font_sizes/font_size = 32
 text = "MUTE"
+flat = true
+
+[node name="Theme" type="Button" parent="Home" unique_id=1100912949]
+layout_mode = 0
+offset_left = 300.0
+offset_right = 450.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.5764706, 0.5803922, 0.64705884, 1)
+theme_override_fonts/font = ExtResource("4_reixx")
+theme_override_font_sizes/font_size = 32
+text = "LIGHT"
 flat = true
 
 [node name="FileList" type="ColorRect" parent="." unique_id=1752770049]
@@ -110,11 +123,12 @@ save_teller = NodePath("../Home/SaveTeller")
 list_handler = NodePath("../ListHandler")
 menu_handler = NodePath("../MenuHandler")
 
-[node name="MenuHandler" type="Node" parent="." unique_id=146860716 node_paths=PackedStringArray("home", "file_list", "mute_btn", "list_opener", "list_closer")]
+[node name="MenuHandler" type="Node" parent="." unique_id=146860716 node_paths=PackedStringArray("home", "file_list", "mute_btn", "theme_btn", "list_opener", "list_closer")]
 script = ExtResource("7_mahjx")
 home = NodePath("../Home")
 file_list = NodePath("../FileList")
 mute_btn = NodePath("../Home/Mute")
+theme_btn = NodePath("../Home/Theme")
 list_opener = NodePath("../Home/ListOpener")
 list_closer = NodePath("../FileList/ListCloser")
 
@@ -131,6 +145,26 @@ save_teller = NodePath("../Home/SaveTeller")
 script = ExtResource("9_vc333")
 mute_btn = NodePath("../Home/Mute")
 
+[node name="ThemeHandler" type="Node" parent="." unique_id=1260654118 node_paths=PackedStringArray("list_open_btn", "list_close_btn", "theme_btn", "mute_btn", "home_bg", "files_bg", "save_teller", "file_list", "line_list")]
+script = ExtResource("10_hhep5")
+dark_background_color = Color(0.0627451, 0.047058824, 0.2509804, 1)
+dark_text_color = Color(1, 1, 1, 1)
+dark_button_color = Color(0.9098039, 0.78039217, 0.6392157, 1)
+dark_template_color = Color(0.20027003, 0.16021577, 0.6050246, 1)
+light_background_color = Color(0.96862745, 0.92156863, 0.8980392, 1)
+light_text_color = Color(0.28235295, 0.29411766, 0.41568628, 1)
+light_button_color = Color(0.5764706, 0.5803922, 0.64705884, 1)
+light_template_color = Color(0.8235294, 0.827451, 0.85882354, 1)
+list_open_btn = NodePath("../Home/ListOpener")
+list_close_btn = NodePath("../FileList/ListCloser")
+theme_btn = NodePath("../Home/Theme")
+mute_btn = NodePath("../Home/Mute")
+home_bg = NodePath("../Home")
+files_bg = NodePath("../FileList")
+save_teller = NodePath("../Home/SaveTeller")
+file_list = NodePath("../FileList/ScrollContainer/VBoxContainer")
+line_list = NodePath("../Home/ScrollContainer/VBoxContainer")
+
 [connection signal="timeout" from="Home/SaveTeller/Timer" to="Home/SaveTeller" method="_on_timer_timeout"]
 [connection signal="button_down" from="Home/ListOpener" to="MenuHandler" method="_on_list_opener_button_down"]
 [connection signal="mouse_entered" from="Home/ListOpener" to="MenuHandler" method="_on_list_opener_mouse_entered"]
@@ -138,6 +172,9 @@ mute_btn = NodePath("../Home/Mute")
 [connection signal="button_down" from="Home/Mute" to="MuteHandler" method="_on_mute_button_down"]
 [connection signal="mouse_entered" from="Home/Mute" to="MenuHandler" method="_on_mute_mouse_entered"]
 [connection signal="mouse_exited" from="Home/Mute" to="MenuHandler" method="_on_mute_mouse_exited"]
+[connection signal="button_down" from="Home/Theme" to="ThemeHandler" method="_on_theme_button_down"]
+[connection signal="mouse_entered" from="Home/Theme" to="MenuHandler" method="_on_theme_mouse_entered"]
+[connection signal="mouse_exited" from="Home/Theme" to="MenuHandler" method="_on_theme_mouse_exited"]
 [connection signal="button_down" from="FileList/ListCloser" to="MenuHandler" method="_on_list_closer_button_down"]
 [connection signal="mouse_entered" from="FileList/ListCloser" to="MenuHandler" method="_on_list_closer_mouse_entered"]
 [connection signal="mouse_exited" from="FileList/ListCloser" to="MenuHandler" method="_on_list_closer_mouse_exited"]
