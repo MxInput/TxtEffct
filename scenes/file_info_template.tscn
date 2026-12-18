@@ -1,14 +1,23 @@
 [gd_scene format=3 uid="uid://dhyr6i1b0ivbi"]
 
-[ext_resource type="Script" uid="uid://b3c8cabbv4g12" path="res://scenes/file_info_template.gd" id="1_hgplh"]
+[ext_resource type="Script" uid="uid://b3c8cabbv4g12" path="res://scripts/file_info_template.gd" id="1_hgplh"]
 [ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="1_pmuga"]
 
-[node name="FileInfoTemplate" type="ColorRect" unique_id=1860110259]
+[sub_resource type="GDScript" id="GDScript_hgplh"]
+script/source = "extends LineEdit
+
+var original_text := \"\"
+"
+
+[node name="FileInfoTemplate" type="ColorRect" unique_id=1860110259 node_paths=PackedStringArray("load_btn", "title", "edit_timer")]
 custom_minimum_size = Vector2(630, 100)
 offset_right = 419.0
 offset_bottom = 100.0
 color = Color(0.20027003, 0.16021577, 0.6050246, 1)
 script = ExtResource("1_hgplh")
+load_btn = NodePath("Load")
+title = NodePath("Title")
+edit_timer = NodePath("Title/EditTimer")
 
 [node name="Title" type="LineEdit" parent="." unique_id=1247787026]
 layout_mode = 1
@@ -22,6 +31,11 @@ offset_bottom = 39.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("1_pmuga")
 placeholder_text = "Enter File Name Here"
+script = SubResource("GDScript_hgplh")
+
+[node name="EditTimer" type="Timer" parent="Title" unique_id=537552486]
+wait_time = 1.0999999999999999
+one_shot = true
 
 [node name="Load" type="Button" parent="." unique_id=1036509185]
 layout_mode = 1
@@ -58,4 +72,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
+[connection signal="text_submitted" from="Title" to="." method="_on_title_text_submitted"]
+[connection signal="timeout" from="Title/EditTimer" to="." method="_on_edit_timer_timeout"]
 [connection signal="button_down" from="Load" to="." method="_on_load_button_down"]
+[connection signal="mouse_entered" from="Load" to="." method="_on_load_mouse_entered"]
+[connection signal="mouse_exited" from="Load" to="." method="_on_load_mouse_exited"]

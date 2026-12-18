@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="1_kg060"]
 [ext_resource type="Script" uid="uid://lw1w3kuc7hlu" path="res://scripts/UpdatePosition.gd" id="2_s3w0n"]
 [ext_resource type="AudioStream" uid="uid://6mv3lwo21p10" path="res://sounds/click.mp3" id="3_antxc"]
-[ext_resource type="Script" uid="uid://bs8bb1e6rv5gi" path="res://scenes/click_player.gd" id="4_rprtv"]
+[ext_resource type="Script" uid="uid://bs8bb1e6rv5gi" path="res://scripts/click_player.gd" id="4_rprtv"]
 
 [node name="Letter" type="Label" unique_id=728543214 node_paths=PackedStringArray("bg", "click_player")]
 offset_right = 11.0

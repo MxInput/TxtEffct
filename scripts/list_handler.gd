@@ -25,7 +25,7 @@ func create_new_template(found_file):
 		
 	file_teller.file = found_file
 		
-	file_teller.find_child("Title").text = found_file.name
+	file_teller.find_child("Title").text = found_file.display_name
 		
 	var path = write_handler.FOLDER_PATH + "/" + found_file.name + ".txt"
 		

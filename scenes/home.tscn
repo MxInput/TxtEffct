@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://dhyr6i1b0ivbi" path="res://scenes/file_info_template.tscn" id="3_yxilm"]
 [ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="4_reixx"]
 [ext_resource type="Script" uid="uid://hjhanjsmqfrl" path="res://scripts/save_teller.gd" id="5_uhids"]
-[ext_resource type="Script" uid="uid://ttsvkqpyd7ni" path="res://scenes/list_handler.gd" id="7_4fycn"]
-[ext_resource type="Script" uid="uid://b1w5vr1nw1y5g" path="res://scenes/menu_handler.gd" id="7_mahjx"]
-[ext_resource type="Script" uid="uid://celmq47skkke4" path="res://scenes/mute_handler.gd" id="9_vc333"]
+[ext_resource type="Script" uid="uid://ttsvkqpyd7ni" path="res://scripts/list_handler.gd" id="7_4fycn"]
+[ext_resource type="Script" uid="uid://b1w5vr1nw1y5g" path="res://scripts/menu_handler.gd" id="7_mahjx"]
+[ext_resource type="Script" uid="uid://celmq47skkke4" path="res://scripts/mute_handler.gd" id="9_vc333"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=600954626]
 
@@ -101,18 +101,22 @@ theme_override_font_sizes/font_size = 32
 text = "BACK"
 flat = true
 
-[node name="WriteHandler" type="Node" parent="." unique_id=1249516237 node_paths=PackedStringArray("container", "save_teller", "list_handler")]
+[node name="WriteHandler" type="Node" parent="." unique_id=1249516237 node_paths=PackedStringArray("container", "save_teller", "list_handler", "menu_handler")]
 script = ExtResource("1_krot7")
 container = NodePath("../Home/ScrollContainer/VBoxContainer")
 line = ExtResource("2_u4wd2")
 letter = ExtResource("3_w18ys")
 save_teller = NodePath("../Home/SaveTeller")
 list_handler = NodePath("../ListHandler")
+menu_handler = NodePath("../MenuHandler")
 
-[node name="MenuHandler" type="Node" parent="." unique_id=146860716 node_paths=PackedStringArray("home", "file_list")]
+[node name="MenuHandler" type="Node" parent="." unique_id=146860716 node_paths=PackedStringArray("home", "file_list", "mute_btn", "list_opener", "list_closer")]
 script = ExtResource("7_mahjx")
 home = NodePath("../Home")
 file_list = NodePath("../FileList")
+mute_btn = NodePath("../Home/Mute")
+list_opener = NodePath("../Home/ListOpener")
+list_closer = NodePath("../FileList/ListCloser")
 
 [node name="ListHandler" type="Node" parent="." unique_id=1895116099 node_paths=PackedStringArray("file_list", "write_handler", "save_teller")]
 script = ExtResource("7_4fycn")
@@ -129,5 +133,11 @@ mute_btn = NodePath("../Home/Mute")
 
 [connection signal="timeout" from="Home/SaveTeller/Timer" to="Home/SaveTeller" method="_on_timer_timeout"]
 [connection signal="button_down" from="Home/ListOpener" to="MenuHandler" method="_on_list_opener_button_down"]
+[connection signal="mouse_entered" from="Home/ListOpener" to="MenuHandler" method="_on_list_opener_mouse_entered"]
+[connection signal="mouse_exited" from="Home/ListOpener" to="MenuHandler" method="_on_list_opener_mouse_exited"]
 [connection signal="button_down" from="Home/Mute" to="MuteHandler" method="_on_mute_button_down"]
+[connection signal="mouse_entered" from="Home/Mute" to="MenuHandler" method="_on_mute_mouse_entered"]
+[connection signal="mouse_exited" from="Home/Mute" to="MenuHandler" method="_on_mute_mouse_exited"]
 [connection signal="button_down" from="FileList/ListCloser" to="MenuHandler" method="_on_list_closer_button_down"]
+[connection signal="mouse_entered" from="FileList/ListCloser" to="MenuHandler" method="_on_list_closer_mouse_entered"]
+[connection signal="mouse_exited" from="FileList/ListCloser" to="MenuHandler" method="_on_list_closer_mouse_exited"]
