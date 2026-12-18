@@ -89,14 +89,13 @@ theme_override_font_sizes/font_size = 32
 text = "BACK"
 flat = true
 
-[node name="WriteHandler" type="Node" parent="." unique_id=1249516237 node_paths=PackedStringArray("container", "save_teller", "list_handler", "click_player")]
+[node name="WriteHandler" type="Node" parent="." unique_id=1249516237 node_paths=PackedStringArray("container", "save_teller", "list_handler")]
 script = ExtResource("1_krot7")
 container = NodePath("../Home/ScrollContainer/VBoxContainer")
 line = ExtResource("2_u4wd2")
 letter = ExtResource("3_w18ys")
 save_teller = NodePath("../Home/SaveTeller")
 list_handler = NodePath("../ListHandler")
-click_player = NodePath("")
 
 [node name="MenuHandler" type="Node" parent="." unique_id=146860716 node_paths=PackedStringArray("home", "file_list")]
 script = ExtResource("7_mahjx")
@@ -109,6 +108,8 @@ file_info_temp = ExtResource("3_yxilm")
 file_list = NodePath("../FileList/ScrollContainer/VBoxContainer")
 write_handler = NodePath("../WriteHandler")
 save_teller = NodePath("../Home/SaveTeller")
+
+[node name="DestroyedLetterSfx" type="Node" parent="." unique_id=2111954435]
 
 [connection signal="timeout" from="Home/SaveTeller/Timer" to="Home/SaveTeller" method="_on_timer_timeout"]
 [connection signal="button_down" from="Home/ListOpener" to="MenuHandler" method="_on_list_opener_button_down"]

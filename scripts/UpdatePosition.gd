@@ -11,7 +11,13 @@ var creation := false
 var remade := false
 
 @export var click_player : AudioStreamPlayer
+var destoryed_storage : Node
 
+@onready var root = get_tree().root
+
+func _ready() -> void:
+	destoryed_storage = root.find_child("CanvasLayer", true, false).find_child("DestroyedLetterSfx", true, false)
+	
 func _process(_delta: float) -> void:
 	if (is_flashing):
 		if (bg.color.a >= 0.2):
@@ -48,3 +54,10 @@ func _on_ready() -> void:
 	if (creation):
 		click_player.play()
 		position.y = -5.0
+
+func _on_tree_exited() -> void:
+	remove_child(click_player)
+	click_player.owner = null
+	destoryed_storage.add_child(click_player)
+	click_player.owner = destoryed_storage
+	click_player.play()
