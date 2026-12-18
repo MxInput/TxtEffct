@@ -57,3 +57,5 @@ text = "LAST MODIFIED 10/19/0009 AT 10:24:20 PM"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[connection signal="button_down" from="Load" to="." method="_on_load_button_down"]

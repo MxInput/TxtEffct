@@ -5,6 +5,11 @@ extends Node
 
 @export var write_handler : Node
 
+func load_from_menu(file):
+	if (file != write_handler.file):
+		print("need to loaad")
+	pass
+	
 func create_templates(save_data):
 	for found_file in save_data.files:
 		var found_time = found_file.last_saved

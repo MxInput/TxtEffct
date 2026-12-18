@@ -39,6 +39,13 @@ func _ready() -> void:
 			
 	finished_loading.emit(SaveHandler.save_data)
 		
+func restart_file() -> void:
+	file = File.new()
+	
+	for line in container.get_children():
+		container.remove_child(line)
+		line.queue_free()
+		
 func set_current_line(index) -> void:
 	file.current_line = file.get_line(index)
 	
@@ -300,6 +307,9 @@ func _input(event: InputEvent) -> void:
 				
 			SaveHandler.create_save()
 			
+	if (event.is_action("New") && event.is_pressed()):
+		restart_file()
+					
 	if (event is InputEventKey && event.is_pressed()):
 		var keycode = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
 		
