@@ -18,7 +18,7 @@ var loading_in := true
 
 signal loaded_file(date, path)
 signal finished_loading(save_data)
-	
+
 func _ready() -> void:
 	loaded_file.connect(save_teller.update_save_info)
 	finished_loading.connect(list_handler.create_templates)

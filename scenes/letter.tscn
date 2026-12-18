@@ -2,8 +2,9 @@
 
 [ext_resource type="FontFile" uid="uid://bwpbsv1kgfdxs" path="res://fonts/Ithaca.ttf" id="1_kg060"]
 [ext_resource type="Script" uid="uid://lw1w3kuc7hlu" path="res://scripts/UpdatePosition.gd" id="2_s3w0n"]
+[ext_resource type="AudioStream" uid="uid://6mv3lwo21p10" path="res://sounds/click.mp3" id="3_antxc"]
 
-[node name="Letter" type="Label" unique_id=728543214 node_paths=PackedStringArray("bg")]
+[node name="Letter" type="Label" unique_id=728543214 node_paths=PackedStringArray("bg", "click_player")]
 offset_right = 11.0
 offset_bottom = 40.0
 theme_override_fonts/font = ExtResource("1_kg060")
@@ -13,6 +14,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("2_s3w0n")
 bg = NodePath("Background")
+click_player = NodePath("ClickPlayer")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1536141064]
 visible = false
@@ -20,6 +22,9 @@ modulate = Color(1, 1, 1, 0.34901962)
 layout_mode = 0
 offset_right = 11.0
 offset_bottom = 40.0
+
+[node name="ClickPlayer" type="AudioStreamPlayer" parent="." unique_id=1814236867]
+stream = ExtResource("3_antxc")
 
 [connection signal="ready" from="." to="." method="_on_ready"]
 [connection signal="resized" from="." to="." method="_on_resized"]

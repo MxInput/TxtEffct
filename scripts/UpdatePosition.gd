@@ -10,6 +10,8 @@ var turning_white := false
 var creation := false
 var remade := false
 
+@export var click_player : AudioStreamPlayer
+
 func _process(_delta: float) -> void:
 	if (is_flashing):
 		if (bg.color.a >= 0.2):
@@ -44,4 +46,5 @@ func end_flashing() -> void:
 
 func _on_ready() -> void:
 	if (creation):
+		click_player.play()
 		position.y = -5.0
